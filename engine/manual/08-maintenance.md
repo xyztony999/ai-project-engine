@@ -7,7 +7,7 @@
 | 仓库/服务 | 角色 |
 |-----------|------|
 | 引擎源码仓（本仓，公开） | 唯一事实源：`.claude/` 技能命令 + `engine/` 手册与 CLI/GUI + `profiles/` 引擎随发栈 |
-| 插件市场仓（`ai-project-engine-marketplace`，私有） | main 分支 = 打包产物，**CI 自动发布，勿手改**；ZCode/Cursor 都订阅它 |
+| 插件市场仓（`ai-project-engine-marketplace`，公开） | main 分支 = 打包产物，**CI 自动发布，勿手改**；ZCode/Cursor 都订阅它 |
 | Cloudflare Pages（`stack-icons`） | 插件图标公网地址（中性名，不含账号与产品名）；URL 记录在 engine-manifest `brand.png_url` |
 | GitHub Releases | 桌面客户端安装包：`client-v*` 正式版（`main` 推送的构建只进 Actions 构建产物，不建 Release；引擎版本 `v*` tag 只发插件/市场，不再发客户端 Release）；客户端关于页会检查 `client-v*` 正式版与 `v*` 引擎 tag |
 

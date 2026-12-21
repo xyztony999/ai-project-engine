@@ -101,5 +101,5 @@
 
 ## 六、安装与升级口径
 
-- **插件**：ZCode / Cursor 经私有市场仓 `xyztony999/ai-project-engine-marketplace` 订阅安装；Codex / DSH 按 README 的市场说明接入；升级统一是刷新市场 → 更新 → 重启会话（按版本号判断更新）
+- **插件**：ZCode / Cursor 经市场仓 `xyztony999/ai-project-engine-marketplace`（公开，MIT）订阅安装；Codex / DSH 按 README 的市场说明接入；升级统一是刷新市场 → 更新 → 重启会话（按版本号判断更新）
 - **WinUI 桌面客户端**：GitHub Releases 下载 `engine-gui-winui-X.YYMM.PATCH-win-x64.zip`（便携版）或 `engine-gui-winui-X.YYMM.PATCH-setup-win-x64.exe`（用户级安装包）；`main` 推送的构建只传 Actions 构建产物（保留 90 天），不建 Release。客户端「关于」页会自动对照 GitHub Releases 的 `client-v*` 正式版（草稿与预发布不计）与引擎线 `v*` tag 检查更新：有更新的客户端版本时给出下载入口；引擎线比内置引擎新时提示内置引擎落后、建议更新客户端。

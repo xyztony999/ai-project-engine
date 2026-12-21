@@ -1,4 +1,4 @@
-# 统一插件市场发布（P4）：打包 market 目标 → 推送到私有市场仓
+# 统一插件市场发布（P4）：打包 market 目标 → 推送到市场仓（公开仓，MIT）
 # 触发：v* tag（引擎版本号，须与 engine-manifest.json 一致）· 手动
 # 客户端独立版本走 client-v* tag 的 build-winui 工作流，不触发本工作流
 # 认证：市场仓可写 deploy key，私钥存于本仓 secret MARKETPLACE_DEPLOY_KEY
