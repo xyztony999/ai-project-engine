@@ -68,7 +68,7 @@ node engine/gui/server.js
 | 引擎手册 | `engine/` | 01-流水线定义 / 02-Profile 契约 / 03-接入指南 / 05-执行方式适配（工作流与多代理） / 06-文档集设计 / 07-/profile 命令规格 + 状态索引 INDEX.md |
 | 方法论技能与命令 | `.claude/` | `/pipeline` `/design` `/fix` `/feature` `/validate` `/review` `/profile` `/stack` 命令、engine-rules 规则、design/validation/fix/review 技能、pipeline 编排代理 |
 | 技术栈 profiles | `profiles/` | 15 个随引擎分发的技术栈规范包（见下表） |
-| 管理客户端 | `engine/cli/` | engine-cli：doctor/list/check/use/off/sync/pack/stack/doccenter，零运行时依赖，Node ≥ 18 |
+| 管理客户端 | `engine/cli/` | engine-cli：doctor/list/check/use/off/sync/pack/stack/doccenter/release，零运行时依赖，Node ≥ 18 |
 | 跨项目工作台 | `engine/gui/` | Vue 3 + Vite 工作台（多仓状态板/孵化向导/技术栈管理/文档中心），`node engine/gui/server.js` 启动 |
 | 桌面客户端 | `engine/gui-winui/` | WinUI 3 原生 Windows 客户端（自包含，免装 Node.js），GitHub Releases 分发便携 zip 与 Inno Setup 安装包；关于页可检查更新并给出下载入口 |
 | 操作手册 | `engine/manual/` | 8 章按使用旅程编排（上手/概念/命令速查/工作台/接项目/技术栈/工作流/维护） |

@@ -62,6 +62,8 @@
 
 ## 四、发版 checklist
 
+> 可选助手：`node engine/cli/bin/engine-cli.js release engine|client [--set <版本>] [--apply] [--tag]` 自动做完「查工作区是否干净 → 算下一个日期版号 → bump 版本文件与基线 → 提交 → 打 tag 推送」；默认只打印计划，`--apply` 才改文件并提交，再加 `--tag` 连带打 tag 推送触发 CI。**只适用于本引擎仓**（识别 engine-manifest + 本文件；其他项目按各自的 RELEASING.md 发版）。
+
 ### A. 引擎发版（插件 / 市场）
 
 1. **查并行 WIP**：`git status`，只提交本次要发布的改动；别人未完成的设计草稿不要卷进来。

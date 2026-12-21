@@ -29,7 +29,7 @@ node engine/cli/bin/engine-cli.js check <profile> --root .
   commands/              /pipeline /design /fix /feature /validate /review /profile /stack
   skills/                design / validation / fix / review
 engine/
-  cli/                   engine-cli（doctor/list/check/use/off/sync/pack/stack/doccenter）与 e2e 测试
+  cli/                   engine-cli（doctor/list/check/use/off/sync/pack/stack/doccenter/release）与 e2e 测试
   gui/                   Vue 3 + Vite 工作台（server.js 提供本机 HTTP 服务与文档中心挂载）
   gui-winui/             WinUI 3 原生 Windows 客户端（当前正式发布客户端）
   workflows/             ZCode / DSH 工作流模板

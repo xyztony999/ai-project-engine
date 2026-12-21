@@ -97,6 +97,7 @@
 | `doccenter [<name>] [--force]` | 按最新设计文档再生成 doc-center.json（领域视图数据源；手工编辑过的默认跳过） |
 | `stack <list\|scaffold\|adopt\|forget>` | 技术栈确定性操作（第 6 章） |
 | `pack [--target payload\|zcode\|claude\|codex\|market\|all]` | 打包插件（维护者用，第 8 章） |
+| `release <engine\|client> [--set <版本>] [--apply] [--tag]` | 引擎仓发版助手（只适用于 ai-project-engine 引擎仓）：检查 → 算下一个日期版号 → bump → 提交 → 打 tag；默认只打印计划（详见 [RELEASING.md](../../RELEASING.md) §四） |
 
 ## 错误码速查
 

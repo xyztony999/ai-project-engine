@@ -35,6 +35,7 @@ node engine/cli/bin/engine-cli.js <command> [options]
 | `doccenter [name] [--force]` | 按当前设计文档再生成 `profiles/<激活>/doc-center.json`（GUI 领域视图/功能视图数据源；复用 gui/doccenter 合成器）。`/design`、`/pipeline` 在 D1/D2 领域架构变更后调用；文件被手工编辑过（无 `_generated` 标记）默认 WARN 跳过，`--force` 覆盖 |
 | `stack <verb> [name]` | 技术栈管理（/stack 命令族的确定性部分）：`list`（本地 + 引擎随发 bundled 合并视图，含 ownership 分发登记与链内占用）；`scaffold <name> [--title --layers --env]`（引擎仓槽位化骨架 + ownership 登记，复用 gui/stack-scaffold，新建即 check PASS）；`adopt <name>`（项目内栈纳管至引擎仓，**move**：原件归档项目仓 `.archived/`，depends/`use --stacks` 引用不变）；`forget <name>`（去登记 + 目录归档引擎仓 `archived/`，不删除）。链内占用返回 `status: refused`（exit 2），先 `/profile off`；E-STK-4~8 用法/冲突（exit 3） |
 | `pack [--out] [--target payload\|zcode\|claude\|all]` | 按 engine-manifest 组装插件 payload 与双壳（默认 → `<root>/dist/engine-plugin`；P3） |
+| `release <engine\|client> [--set <版本>] [--apply] [--tag]` | 引擎仓发版助手（**只适用于 ai-project-engine 引擎仓本身**；其他项目按各自 RELEASING.md 发版）：检查引擎仓识别 / 工作区干净 / 三处版本一致 / tag 未占用 → 算下一个日期版号（同月 PATCH+1、跨月归零，`--set` 可指定）→ bump（manifest/cli/gui 或 csproj + README 中英徽章与版本节 + RELEASING 基线）→ 提交；`--tag` 再打 tag 并推送触发对应 CI。默认只打印计划 |
 | `list` | 列出全部 profile 与激活链（`*` = 激活业务，`+` = 链内栈） |
 | `help` | 帮助 |
 

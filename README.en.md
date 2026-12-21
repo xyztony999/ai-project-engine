@@ -75,7 +75,7 @@ See the [manual](engine/manual/README.md) (Chinese) for the full journey.
 | Engine manual | `engine/` | pipeline definition, profile contract, extension guide, workflow adapter, command spec, manual (8 chapters), status index |
 | Methodology skills & commands | `.claude/` | `/pipeline` `/design` `/fix` `/feature` `/validate` `/review` `/profile` `/stack`, engine rules, design / validation / fix / review skills, pipeline agent |
 | Tech-stack profiles | `profiles/` | 15 bundled stacks: vue3-engine, react-vite-web, node-nestjs-mongo, go-vue3, springboot-vue-web, go-core, node-cli, node-mcp, python-fastapi, electron-vue3, winui3, windows-winui3, android-java, dotnet-core, dotnet-desktop |
-| CLI | `engine/cli/` | engine-cli: doctor / list / check / use / off / sync / stack / doccenter / pack — zero runtime deps, Node >= 18 |
+| CLI | `engine/cli/` | engine-cli: doctor / list / check / use / off / sync / stack / doccenter / pack / release — zero runtime deps, Node >= 18 |
 | Browser workbench | `engine/gui/` | Vue 3 + Vite workbench (dev tool) — `node engine/gui/server.js` |
 | Desktop client | `engine/gui-winui/` | native WinUI 3 client (self-contained; no Node.js needed) — portable zip + Inno Setup installer via Releases |
 | Workflows | `engine/workflows/` | workflow templates for ZCode dynamic workflows and DSH |
