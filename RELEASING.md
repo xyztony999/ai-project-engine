@@ -43,7 +43,7 @@
 - 必须是三段纯数字：客户端按 `^v?(\d+)\.(\d+)\.(\d+)$` 解析版本标签并逐段数值比较（`engine/gui-winui/Infrastructure/UpdateCheckCore.cs`），.NET `<Version>` 与插件清单也只认三段——写成 5 段或带横线会让已装的旧客户端认不出新版本
 - tag 名 `v<版本>`（如 `v1.2612.0`）；`publish-marketplace` 校验 tag 与 manifest 版本一致，不一致拒发
 - 当前基线：`1.2612.0`（此前 1.0.0 ~ 1.2.2 是语义化旧规则下的版本号）
-- `engine/gui/src-tauri/` 是已退出发布线、待清理的 Tauri 源码，其版本字段不参与发版
+- `engine/gui/src-tauri/`（Tauri 壳）已于 2026-12-21 移除；Vue 浏览器工作台（`engine/gui/`）保留为开发调试形态，不发版
 
 ### 客户端版本（独立线）
 

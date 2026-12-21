@@ -6,8 +6,6 @@ node_modules/
 .mimosa/
 dist/
 engine/gui/www-dist/
-engine/gui/src-tauri/target/
-engine/gui/src-tauri/gen/schemas/
 .wrangler/
 # 走查脚本的截图留档：可重新生成，画面里是本机真实登记的项目，不入库
 engine/design/*/verify-shots/
