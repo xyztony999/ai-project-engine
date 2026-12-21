@@ -1,8 +1,12 @@
 # ai-project-engine
 
+[English](README.en.md) | 中文
+
 **AI 工程化流水线引擎**——把「需求 → 设计 → 代码 → 验证」的完整工程方法打包成可复用、可分发的引擎资产，驱动 AI 编码代理端到端交付真实项目。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![ci](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/xyztony999/ai-project-engine)](https://github.com/xyztony999/ai-project-engine/releases)
 ![engine](https://img.shields.io/badge/engine-1.2612.0-blue)
 ![client](https://img.shields.io/badge/client-1.2612.0-blue)
 ![node](https://img.shields.io/badge/node-%E2%89%A518-green)
@@ -29,6 +33,14 @@
 - **插件分发**：`engine-cli pack` 按 manifest 打包 payload/zcode/claude/codex/market 五种分发目标
 - **执行方式三轨**：会话编排 / 多代理 / 工作流（ZCode 动态工作流与 DSH workflow 工具，模板在 `engine/workflows/`）
 - **跨项目工作台 + 桌面客户端**：多仓状态板、孵化向导（可生成开源架子）、技术栈管理、开源标记（自动识别 + 手动标注）、文档树（按项目文档 / 引擎手册 / profile 分组）、功能模块列表（进度卡片 / 清单表 / 状态看板三种显示形态）、明暗主题（WinUI 3 原生 Windows 客户端，Releases 分发安装包）、客户端检查新版本（客户端线 + 引擎线提示）与内置引擎版本提示
+
+## 界面
+
+WinUI 3 原生桌面客户端（深色主题）：左侧窗格可收起成图标栏，主题切换 / 设置 / 关于在窗格底部菜单；「项目」页头是新建入口。
+
+| 窗格展开 | 窗格收起 |
+| --- | --- |
+| ![主窗口（窗格展开）](docs/screenshots/main-expanded.png) | ![主窗口（窗格收起）](docs/screenshots/main-collapsed.png) |
 
 ## 快速开始
 
@@ -90,6 +102,9 @@ node engine/gui/server.js
 - **状态索引**：[engine/INDEX.md](engine/INDEX.md)——引擎自身模块与批次状态
 - **发版规定**：[RELEASING.md](RELEASING.md)
 - **参与贡献**：[CONTRIBUTING.md](CONTRIBUTING.md)
+- **安全策略**：[SECURITY.md](SECURITY.md)（漏洞走私密报告，别公开开 issue）
+- **行为准则**：[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- **English overview**：[README.en.md](README.en.md)
 
 ## 版本
 

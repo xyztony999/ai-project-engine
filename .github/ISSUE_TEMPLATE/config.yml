@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 报告安全问题 / Security report
+    url: https://github.com/xyztony999/ai-project-engine/security/advisories/new
+    about: 不要公开开 issue 报漏洞，走 GitHub 私密漏洞报告（见 SECURITY.md）
+  - name: 使用手册 / Manual
+    url: https://github.com/xyztony999/ai-project-engine/blob/main/engine/manual/README.md
+    about: 安装、命令速查、接入项目、技术栈——提 issue 前先看一眼手册

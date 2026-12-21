@@ -1,0 +1,51 @@
+name: 问题反馈 / Bug report
+description: 功能不对、报错、崩溃
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提之前先搜一下已有 issue。
+        安全问题请走 SECURITY.md 里的私密渠道，不要在这里公开。
+  - type: dropdown
+    id: component
+    attributes:
+      label: 涉及哪一部分
+      options:
+        - 插件（ZCode / Claude Code / Codex / Cursor / DSH）
+        - WinUI 桌面客户端
+        - engine-cli
+        - 工作台（浏览器，engine/gui）
+        - 技能 / 规则 / 流水线方法论文档
+        - 随发技术栈（profiles/）
+        - 文档 / 手册
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 引擎版本（engine-cli --version）或客户端版本（关于页）；插件用户写插件版本
+      placeholder: 例如 1.2612.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 实际结果 + 期望结果；贴报错文字时别带 token、服务器地址等敏感信息
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. …
+        2. …
+        3. …
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境
+      placeholder: 例如 Windows 11 · Node 22 · ZCode 1.x / 插件 1.2612.0

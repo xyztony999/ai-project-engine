@@ -1,0 +1,35 @@
+# ci：主干与 PR 的测试门禁（不进任何发布位置）
+# 触发：push main / pull_request
+# 内容：WinUI 双语串表校验 + engine-cli 测试 + 工作台测试（纯 Node，无需 .NET）
+# 正式 Release / 市场发布仍分别由 build-winui.yml（client-v* tag）与 publish-marketplace.yml（v* tag）负责。
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/gui/package-lock.json
+      - name: check-res-keys（WinUI 双语串表）
+        run: node engine/gui-winui/tools/check-res-keys.mjs
+      - name: engine-cli 测试
+        run: cd engine/cli && node --test
+      - name: 工作台测试
+        run: cd engine/gui && npm ci --no-audit --no-fund && npm test
