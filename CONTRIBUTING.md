@@ -26,8 +26,8 @@ node engine/cli/bin/engine-cli.js check <profile> --root .
 ```
 .claude/               命令 / 规则 / 技能 / 代理（引擎核心文本）
   rules/engine-rules.md   L1 常驻规则：ER（运行纪律）、G1（Gate 1）、GR（门控流程）、DR（项目文档与发布纪律）
-  commands/              /pipeline /design /fix /feature /validate /profile /stack
-  skills/                design / validation / fix
+  commands/              /pipeline /design /fix /feature /validate /review /profile /stack
+  skills/                design / validation / fix / review
 engine/
   cli/                   engine-cli（doctor/list/check/use/off/sync/pack/stack/doccenter）与 e2e 测试
   gui/                   Vue 3 + Vite 工作台（server.js 提供本机 HTTP 服务与文档中心挂载）
