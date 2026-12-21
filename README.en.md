@@ -9,7 +9,7 @@ methodology into reusable, distributable assets that drive AI coding agents to d
 [![ci](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/xyztony999/ai-project-engine)](https://github.com/xyztony999/ai-project-engine/releases)
 ![engine](https://img.shields.io/badge/engine-1.2612.1-blue)
-![client](https://img.shields.io/badge/client-1.2612.0-blue)
+![client](https://img.shields.io/badge/client-1.2612.1-blue)
 ![node](https://img.shields.io/badge/node-%E2%89%A518-green)
 
 > The project's primary docs (manual, methodology skills, rules) are written in Chinese; this page is a concise English

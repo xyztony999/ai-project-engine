@@ -50,7 +50,7 @@
 - 唯一真源：`engine/gui-winui/EngineGuiWinUI.csproj` 的 `<Version>`（关于页「客户端版本」读程序集版本）
 - 日期版本 `MAJOR.YYMM.PATCH`（同引擎规则）；与引擎版本号无关，两条线可以各自领先
 - tag 名 `client-v<版本>`（如 `client-v1.2612.0`）；`build-winui` 校验 tag 与 csproj `<Version>` 一致，不一致拒发
-- 当前基线：`1.2612.0`（客户端独立版本线从 1.2.0 起；1.2.0 / 1.3.0 / 1.3.1 是换日期版本之前的旧号）
+- 当前基线：`1.2612.1`（客户端独立版本线从 1.2.0 起；1.2.0 / 1.3.0 / 1.3.1 是换日期版本之前的旧号）
 - 正式 Release 标题/正文同时标注客户端版本与内置引擎版本；关于页分两行显示「客户端版本 / 引擎 CLI」（即内置引擎版本），版本检查段另增「客户端最新版本 / 引擎最新版本」两行
 - 客户端发版判定：自上一条 `client-v*` 以来只要动过 `engine-root` 闭包（`engine/gui/**`、`engine/cli/lib/**`、`engine/doc-center/**`、`profiles/**`、`engine-manifest.json`），就必须 bump 客户端版本并发 `client-v*`；只改 `.claude/` 的引擎发布不需要发客户端。
 
