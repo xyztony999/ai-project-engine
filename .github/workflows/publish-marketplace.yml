@@ -1,0 +1,82 @@
+# 统一插件市场发布（P4）：打包 market 目标 → 推送到私有市场仓
+# 触发：v* tag（引擎版本号，须与 engine-manifest.json 一致）· 手动
+# 客户端独立版本走 client-v* tag 的 build-winui 工作流，不触发本工作流
+# 认证：市场仓可写 deploy key，私钥存于本仓 secret MARKETPLACE_DEPLOY_KEY
+# 客户端：ZCode 以 github 源订阅市场仓；Cursor（个人套餐）克隆市场仓后运行 install-cursor.mjs
+name: publish-marketplace
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-marketplace
+  cancel-in-progress: false
+
+env:
+  MARKET_REPO: xyztony999/ai-project-engine-marketplace
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: tag 与 engine-manifest 版本一致
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          V=$(node -p "require('./engine-manifest.json').engine.version")
+          if [ "v$V" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME 与 engine-manifest 版本 $V 不一致"
+            exit 1
+          fi
+
+      - name: engine-cli 测试
+        run: node --test
+        working-directory: engine/cli
+
+      - name: 打包统一市场
+        run: node engine/cli/bin/engine-cli.js pack --target market --out "$RUNNER_TEMP/out"
+
+      - name: 推送到市场仓
+        env:
+          DEPLOY_KEY: ${{ secrets.MARKETPLACE_DEPLOY_KEY }}
+        run: |
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "::error::缺少 secret MARKETPLACE_DEPLOY_KEY"
+            exit 1
+          fi
+          KEY_FILE="$RUNNER_TEMP/market_key"
+          printf '%s\n' "$DEPLOY_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+          export GIT_SSH_COMMAND="ssh -i $KEY_FILE -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+
+          VERSION=$(node -p "require('./engine-manifest.json').engine.version")
+          REPO_DIR="$RUNNER_TEMP/market-repo"
+          git clone --depth 1 "git@github.com:${MARKET_REPO}.git" "$REPO_DIR"
+          cd "$REPO_DIR"
+          git checkout -B main
+
+          # 市场仓内容完全由打包产物决定：清空（保留 .git）后整体覆盖
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$RUNNER_TEMP/out/market/." .
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "市场仓内容无变化，跳过提交"
+          else
+            git -c user.name="engine-release-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "release v${VERSION}（源 ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}）"
+            git push origin main
+          fi
+          git tag -f "v${VERSION}"
+          git push -f origin "refs/tags/v${VERSION}"
+          rm -f "$KEY_FILE"

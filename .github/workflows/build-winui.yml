@@ -1,0 +1,163 @@
+# build-winui（双版本双 tag：WinUI 客户端独立版本线）：
+#   - client-v* tag 推送 → 正式 Release：WinUI 自包含 zip + Inno Setup 安装包（engine-gui-winui-<客户端版本>-*）
+#     客户端版本 = engine/gui-winui/EngineGuiWinUI.csproj 的 <Version>（CI 校验 tag 与之一致）；
+#     Release 标题/正文同时标注内置引擎版本（engine-manifest.json 的 engine.version）
+#   - v* tag（引擎版本）不再触发本工作流 —— 只走 publish-marketplace 发插件/市场
+#   - main 推送 / 手动触发 → client-latest 滚动 Release 整体重建（只含 WinUI 资产）
+#   - 任何触发都上传 Actions 构建产物（保留 90 天）
+# 工具链钉版：仓库根 global.json（.NET 10 SDK，D-P6-10）+ engine/gui-winui/packages.lock.json
+# （restore --locked-mode；改了 PackageReference 后本地跑
+#   dotnet restore engine/gui-winui/EngineGuiWinUI.csproj --force-evaluate 并入库，否则 CI 以 NU1004 失败）。
+name: build-winui
+
+on:
+  push:
+    branches: [main]
+    tags: ['client-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-winui-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-winui:
+    runs-on: windows-latest
+    steps:
+      # 1 检出
+      - uses: actions/checkout@v4
+      # 2 装 .NET SDK 并开 NuGet 缓存（缓存键 = lock 文件哈希）
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: engine/gui-winui/packages.lock.json
+      # 3 装 Node.js（只为跑第 4 步的校验脚本）
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # 4 版本号：client-v* tag → 客户端版本（去 client-v 前缀，校验与 csproj <Version> 一致）；其余 → 短 sha
+      - name: resolve version
+        id: ver
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/client-v* ]]; then
+            echo "version=${GITHUB_REF_NAME#client-v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=0.0.0-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: check client tag matches csproj version
+        if: startsWith(github.ref, 'refs/tags/client-v')
+        shell: bash
+        run: |
+          CSVER=$(sed -n 's/.*<Version>\([^<]*\)<\/Version>.*/\1/p' engine/gui-winui/EngineGuiWinUI.csproj | head -n 1)
+          TAGVER="${GITHUB_REF_NAME#client-v}"
+          if [ -z "$CSVER" ] || [ "$CSVER" != "$TAGVER" ]; then
+            echo "::error::tag $GITHUB_REF_NAME 与 engine/gui-winui/EngineGuiWinUI.csproj 的 Version（$CSVER）不一致"
+            exit 1
+          fi
+      - name: resolve engine version
+        id: engine
+        shell: bash
+        run: |
+          EV=$(node -p "require('./engine-manifest.json').engine.version")
+          echo "version=$EV" >> "$GITHUB_OUTPUT"
+      # 5 双语串表校验（14 条规则，失败即 job 失败）
+      - name: check-res-keys
+        run: node engine/gui-winui/tools/check-res-keys.mjs
+      # 6 锁定还原（publish 不接受 --locked-mode，见 15-design-p6.md §1.5）
+      - name: restore (locked mode)
+        run: dotnet restore engine/gui-winui/EngineGuiWinUI.csproj --locked-mode
+      # 7 自包含发布（输出进 runner 临时目录，不进任何发布位置）
+      - name: publish (self-contained)
+        run: dotnet publish engine/gui-winui/EngineGuiWinUI.csproj --no-restore -c Release -r win-x64 --self-contained true -o "$env:RUNNER_TEMP\winui-publish"
+      # 8 产物存在性检查（EngineGuiWinUI.pri 是重点：EnableMsixTooling=false 会「成功」但丢它，启动即崩）
+      - name: verify publish output
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = "$env:RUNNER_TEMP\winui-publish"
+          $mustExist = @(
+            'EngineGuiWinUI.exe',
+            'EngineGuiWinUI.dll',
+            'EngineGuiWinUI.pri',
+            'EngineGuiWinUI.deps.json',
+            'EngineGuiWinUI.runtimeconfig.json',
+            'Microsoft.UI.Xaml.dll',
+            'Microsoft.WinUI.dll',
+            'Microsoft.WindowsAppRuntime.Bootstrap.dll',
+            'coreclr.dll',
+            'engine-root/engine-manifest.json',
+            'engine-root/engine/cli/package.json',
+            'engine-root/engine/cli/lib/core.js',
+            'engine-root/engine/gui/server.js',
+            'engine-root/engine/gui/lib/engine.js'
+          )
+          foreach ($f in $mustExist) {
+            if (-not (Test-Path (Join-Path $out $f))) { throw "missing publish output: $f" }
+          }
+          foreach ($d in @('engine-root/profiles', 'engine-root/engine/doc-center')) {
+            if (-not (Test-Path (Join-Path $out $d)) -or -not (Get-ChildItem (Join-Path $out $d))) { throw "empty or missing directory: $d" }
+          }
+          foreach ($f in @('engine-root/engine/gui/www-dist', 'engine-root/engine/gui/node_modules')) {
+            if (Test-Path (Join-Path $out $f)) { throw "unexpected publish output: $f" }
+          }
+      # 9 Inno Setup 安装包（按用户安装；AppVersion/发布目录经 /D 传入脚本）
+      - name: build installer (Inno Setup)
+        shell: cmd
+        run: |
+          "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" ^
+            /DAppVersion=${{ steps.ver.outputs.version }} ^
+            /DPublishDir=%RUNNER_TEMP%\winui-publish ^
+            /DOutputDir=%RUNNER_TEMP%\installer-out ^
+            engine\gui-winui\installer\engine-gui-winui.iss
+      # 10 打 zip（不带外层目录，解压即得 EngineGuiWinUI.exe 同级；文件名带版本）
+      - name: zip
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-Type -AssemblyName System.IO.Compression.FileSystem # PS 5.1 默认不载入——首跑实炸（Unable to find type）
+          $v = '${{ steps.ver.outputs.version }}'
+          [System.IO.Compression.ZipFile]::CreateFromDirectory("$env:RUNNER_TEMP\winui-publish", "$env:RUNNER_TEMP\engine-gui-winui-$v-win-x64.zip", [System.IO.Compression.CompressionLevel]::Optimal, $false)
+      # 11 上传 Actions 构建产物（任何触发都有）
+      - name: upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: engine-gui-winui-${{ steps.ver.outputs.version }}-win-x64
+          path: |
+            ${{ runner.temp }}\engine-gui-winui-${{ steps.ver.outputs.version }}-win-x64.zip
+            ${{ runner.temp }}\installer-out\engine-gui-winui-${{ steps.ver.outputs.version }}-setup-win-x64.exe
+          if-no-files-found: error
+      # 12 正式 Release（仅 client-v* tag）：zip + 安装包，双资产
+      - name: release (client-v* tag)
+        if: startsWith(github.ref, 'refs/tags/client-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: engine-gui client v${{ steps.ver.outputs.version }}（WinUI 原生客户端 · 内置引擎 ${{ steps.engine.outputs.version }}）
+          body: |
+            WinUI3 全原生客户端 · 自包含发布（免装 Node.js，解压/安装即用）
+            客户端版本 ${{ steps.ver.outputs.version }} · 内置引擎 ${{ steps.engine.outputs.version }}
+            - engine-gui-winui-${{ steps.ver.outputs.version }}-win-x64.zip：便携版，解压后双击 EngineGuiWinUI.exe
+            - engine-gui-winui-${{ steps.ver.outputs.version }}-setup-win-x64.exe：Inno Setup 安装包（按用户安装，免管理员，带卸载器与开始菜单/桌面快捷方式）
+          files: |
+            ${{ runner.temp }}\engine-gui-winui-${{ steps.ver.outputs.version }}-win-x64.zip
+            ${{ runner.temp }}\installer-out\engine-gui-winui-${{ steps.ver.outputs.version }}-setup-win-x64.exe
+      # 13 client-latest 滚动重建（main/手动）：整建删旧再建——旧 Tauri 资产随之移除（发布切换 D-P6-12 提前执行，用户 2026-12-12 拍板）
+      - name: refresh client-latest (rolling, WinUI only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release delete client-latest -y --cleanup-tag || true
+          gh release create client-latest \
+            --prerelease \
+            --title "engine-gui 桌面客户端（最新构建 · WinUI）" \
+            --notes "主干自动构建（WinUI 原生客户端）· 客户端 0.0.0-${GITHUB_SHA::7} · 内置引擎 ${{ steps.engine.outputs.version }}
+            构建时间：${{ github.event.head_commit.timestamp || github.run_started_at }}
+            —— zip 解压即用；setup 为 Inno Setup 安装包（按用户安装，免管理员）；自包含，免装 Node.js"
+          gh release upload client-latest \
+            "$RUNNER_TEMP/engine-gui-winui-${{ steps.ver.outputs.version }}-win-x64.zip" \
+            "$RUNNER_TEMP/installer-out/engine-gui-winui-${{ steps.ver.outputs.version }}-setup-win-x64.exe"
