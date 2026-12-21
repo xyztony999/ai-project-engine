@@ -57,7 +57,7 @@
 ## 三、发版时机（默认手动）
 
 - 代码改动先 commit + push 攒着；**维护者明确说发版才打 tag**，不自动定时发版
-- 推送 `main` 会自动触发 `build-winui`：构建并滚动刷新 `client-latest` 预发布（`0.0.0-<sha>`，不算正式客户端版本）
+- 推送 `main` 会自动触发 `build-winui`：只构建并上传 Actions 构建产物（保留 90 天，不建 Release——Releases 只留正式版；2026-12-21 用户定案）
 - 引擎 tag 与客户端 tag 各自独立：`v*` 不发客户端正式版，`client-v*` 不发插件 / 市场
 
 ## 四、发版 checklist
@@ -84,10 +84,10 @@
 4. **bump 客户端版本**：`engine/gui-winui/EngineGuiWinUI.csproj` 的 `<Version>` 改成 `X.YYMM.PATCH`（唯一真源；关于页/安装包/文件名都跟它）。
 5. **本地 / CI 门禁**：`node engine/gui-winui/tools/check-res-keys.mjs`；`dotnet build engine/gui-winui/EngineGuiWinUI.csproj`；`main` 上 `build-winui` 绿（串表校验、锁定还原、自包含发布、产物存在性检查、Inno Setup 安装包、zip）。
 6. **同步文档（DR-03）**：客户端功能/安装方式变化时更新 README、`engine/gui-winui/README.md` 与手册相关节。
-7. **提交并推送 `main`**（`build-winui` 会先滚动刷新 `client-latest`）。
+7. **提交并推送 `main`**（`build-winui` 自动构建并上传 Actions 产物；变绿即验证通过，不建 Release）。
 8. **打 tag 推送**：`git tag client-vX.YYMM.PATCH && git push origin client-vX.YYMM.PATCH`。
 9. **验证**：`build-winui` 绿；正式 Release 标题 `engine-gui client vX.YYMM.PATCH（WinUI 原生客户端 · 内置引擎 <引擎版本>）`；资产 `engine-gui-winui-X.YYMM.PATCH-win-x64.zip` + `engine-gui-winui-X.YYMM.PATCH-setup-win-x64.exe`；关于页「客户端版本」显示 X.YYMM.PATCH、「引擎 CLI」显示内置引擎版本。
-10. **通知升级**：从 Releases 下载 `client-vX.YYMM.PATCH`，或使用 `client-latest` 预发布。
+10. **通知升级**：从 Releases 下载 `client-vX.YYMM.PATCH` 正式版。
 
 ## 五、失败恢复
 
@@ -102,4 +102,4 @@
 ## 六、安装与升级口径
 
 - **插件**：ZCode / Cursor 经私有市场仓 `xyztony999/ai-project-engine-marketplace` 订阅安装；Codex / DSH 按 README 的市场说明接入；升级统一是刷新市场 → 更新 → 重启会话（按版本号判断更新）
-- **WinUI 桌面客户端**：GitHub Releases 下载 `engine-gui-winui-X.YYMM.PATCH-win-x64.zip`（便携版）或 `engine-gui-winui-X.YYMM.PATCH-setup-win-x64.exe`（用户级安装包）；`client-latest` 预发布是主干滚动构建，不是正式版。客户端「关于」页会自动对照 GitHub Releases 的 `client-v*` 正式版（`client-latest` 预发布不计）与引擎线 `v*` tag 检查更新：有更新的客户端版本时给出下载入口；引擎线比内置引擎新时提示内置引擎落后、建议更新客户端。
+- **WinUI 桌面客户端**：GitHub Releases 下载 `engine-gui-winui-X.YYMM.PATCH-win-x64.zip`（便携版）或 `engine-gui-winui-X.YYMM.PATCH-setup-win-x64.exe`（用户级安装包）；`main` 推送的构建只传 Actions 构建产物（保留 90 天），不建 Release。客户端「关于」页会自动对照 GitHub Releases 的 `client-v*` 正式版（草稿与预发布不计）与引擎线 `v*` tag 检查更新：有更新的客户端版本时给出下载入口；引擎线比内置引擎新时提示内置引擎落后、建议更新客户端。

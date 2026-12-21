@@ -3,7 +3,8 @@
 #     客户端版本 = engine/gui-winui/EngineGuiWinUI.csproj 的 <Version>（CI 校验 tag 与之一致）；
 #     Release 标题/正文同时标注内置引擎版本（engine-manifest.json 的 engine.version）
 #   - v* tag（引擎版本）不再触发本工作流 —— 只走 publish-marketplace 发插件/市场
-#   - main 推送 / 手动触发 → client-latest 滚动 Release 整体重建（只含 WinUI 资产）
+#   - main 推送 / 手动触发 → 只构建并上传 Actions 构建产物（保留 90 天），不建任何 Release
+#     （2026-12-21 用户定案：Releases 只留正式版；此前 main 推送会删建 client-latest 预发布，已取消）
 #   - 任何触发都上传 Actions 构建产物（保留 90 天）
 # 工具链钉版：仓库根 global.json（.NET 10 SDK，D-P6-10）+ engine/gui-winui/packages.lock.json
 # （restore --locked-mode；改了 PackageReference 后本地跑
@@ -144,20 +145,3 @@ jobs:
           files: |
             ${{ runner.temp }}\engine-gui-winui-${{ steps.ver.outputs.version }}-win-x64.zip
             ${{ runner.temp }}\installer-out\engine-gui-winui-${{ steps.ver.outputs.version }}-setup-win-x64.exe
-      # 13 client-latest 滚动重建（main/手动）：整建删旧再建——旧 Tauri 资产随之移除（发布切换 D-P6-12 提前执行，用户 2026-12-12 拍板）
-      - name: refresh client-latest (rolling, WinUI only)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          gh release delete client-latest -y --cleanup-tag || true
-          gh release create client-latest \
-            --prerelease \
-            --title "engine-gui 桌面客户端（最新构建 · WinUI）" \
-            --notes "主干自动构建（WinUI 原生客户端）· 客户端 0.0.0-${GITHUB_SHA::7} · 内置引擎 ${{ steps.engine.outputs.version }}
-            构建时间：${{ github.event.head_commit.timestamp || github.run_started_at }}
-            —— zip 解压即用；setup 为 Inno Setup 安装包（按用户安装，免管理员）；自包含，免装 Node.js"
-          gh release upload client-latest \
-            "$RUNNER_TEMP/engine-gui-winui-${{ steps.ver.outputs.version }}-win-x64.zip" \
-            "$RUNNER_TEMP/installer-out/engine-gui-winui-${{ steps.ver.outputs.version }}-setup-win-x64.exe"
