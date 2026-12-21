@@ -81,7 +81,7 @@ node engine/cli/bin/engine-cli.js <command> [options]
 | C-06 | conventions 引用存在 | enum_pool/common_enums/select_pool（business） |
 | C-07 | assets 存在且无同层冲突 | 源缺失/同层同名→FAIL；跨层同名→WARN（覆盖，激活报告记录） |
 | C-08 | requires_env 已配置 | business=依赖链；直接 check techstack=其自身。缺失→WARN（E-07） |
-| C-09 | 引擎纯净性 | .claude/ + engine/ 文本中 grep profile 专名；白名单=📎/示例来自/参考实现 行；排除激活态文件、engine/cli/test 与构建产物目录（bin/obj/www-dist） |
+| C-09 | 引擎纯净性 | .claude/ + engine/ 文本中 grep profile 专名；白名单=📎/示例来自/参考实现 行；排除激活态文件、engine/cli/test、engine/design 设计归档与构建产物目录（bin/obj/www-dist） |
 | C-10 | INDEX.md schema | --- fence 的 yaml 体（闭合 fence 可选）；modules 数组松校验。坏→WARN |
 | C-11 | source-index 假设已复核 | ⚠️ 行须带「已确认」。未复核→WARN |
 

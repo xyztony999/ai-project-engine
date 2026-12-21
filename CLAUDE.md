@@ -1,6 +1,6 @@
 # ai-project-engine — AI 工程化流水线引擎（纯引擎仓）
 
-引擎本体：方法论技能与命令（`.claude/`）+ 引擎手册（`engine/`）+ 技术栈 profile（`profiles/`）+ 管理客户端（`engine/cli/`）与跨项目工作台（`engine/gui/`）。业务项目不驻留本仓——新项目在此孵化（`/profile create` → `/profile kb` → …），代码仓成型后 profile 整体迁出独立（先例：gitid，2026-09-27 迁至其产品仓）。
+引擎本体：方法论技能与命令（`.claude/`）+ 引擎手册（`engine/`）+ 技术栈 profile（`profiles/`）+ 管理客户端（`engine/cli/`）与跨项目工作台（`engine/gui/`）。业务项目不驻留本仓——新项目在此孵化（`/profile create` → `/profile kb` → …），代码仓成型后 profile 整体迁出独立成仓。
 
 ## 流水线
 
