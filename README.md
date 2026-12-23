@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![ci](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/xyztony999/ai-project-engine)](https://github.com/xyztony999/ai-project-engine/releases)
-![engine](https://img.shields.io/badge/engine-1.2612.1-blue)
+![engine](https://img.shields.io/badge/engine-1.2612.2-blue)
 ![client](https://img.shields.io/badge/client-1.2612.1-blue)
 ![node](https://img.shields.io/badge/node-%E2%89%A518-green)
 
@@ -108,7 +108,7 @@ node engine/gui/server.js
 
 ## 版本
 
-- **引擎**：`1.2612.1`（`engine-manifest.json` / `engine/cli` / `engine/gui` 三处同步；插件与市场版本跟它走）
+- **引擎**：`1.2612.2`（`engine-manifest.json` / `engine/cli` / `engine/gui` 三处同步；插件与市场版本跟它走）
 - **桌面客户端**：`1.2612.1`（`engine/gui-winui/EngineGuiWinUI.csproj` 的 `<Version>`；独立版本线，tag `client-v*`）
 - 版本号规则 `大版本.YYMM.PATCH`（如 `1.2612.0` = 2026 年 12 月第 0 次发版；当月每发一次 PATCH 加 1，跨月归零），详见 [RELEASING.md](RELEASING.md) §二
 
