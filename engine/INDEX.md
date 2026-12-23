@@ -89,7 +89,7 @@ pipeline:
     title: "流水线入口归位 + /fix 修复模式"
     path: "engine/design/pipeline-entry-fix/00-decisions.md"
     status: complete
-    note: "短决策 PE-1~5 + FX-1~3（2026-11-24，引擎 1.0.4，经 /design 进入走引擎维护轮）。问题 1 根因：0.5.0 起 pipeline agent 是真子代理，/pipeline 把环境探测与模式选择题带进了子代理（不能启动工作流、不能提问），工作流模式永远选不到——回归由 0.5.0 引入。修正：/pipeline 重排为入口（主会话：绑定/注册表/启动模式/探测三项/模式选择题/计划确认）→ 执行 → 收尾；05 适配手册探测改三项逐项命名（主会话/dynamic-workflows 技能/ToolSearch 查 CreateWorkflow）并如实表述；pipeline agent 去掉阻塞提问工具、不做探测、连续执行到底。问题 2：新增 /fix 与 fix skill（定位→判定受影响面→计划确认→只做受影响项→轻量验证四项→写回），事实源 01-pipeline-definition §7（适用边界/变更类型映射表/轻量验证口径/状态写回，与增量模式共用映射表），执行注册表加 fix 键，GR-01 补扫描范围条款"
+    note: "短决策 PE-1~5 + FX-1~3（2026-11-24，引擎 1.0.4，经 /design 进入走引擎维护轮）。问题 1 根因：0.5.0 起 pipeline agent 是真子代理，/pipeline 把环境探测与模式选择题带进了子代理（不能启动工作流、不能提问），工作流模式永远选不到——回归由 0.5.0 引入。修正：/pipeline 重排为入口（主会话：绑定/注册表/启动模式/探测三项/模式选择题/计划确认）→ 执行 → 收尾；05 适配手册探测改三项逐项命名（主会话/dynamic-workflows 技能/ToolSearch 查 CreateWorkflow）并如实表述；pipeline agent 去掉阻塞提问工具、不做探测、连续执行到底。问题 2：新增 /fix 与 fix skill（定位→判定受影响面→计划确认→只做受影响项→轻量验证四项→写回），事实源 01-pipeline-definition §7（适用边界/变更类型映射表/轻量验证口径/状态写回，与增量模式共用映射表），执行注册表加 fix 键，GR-01 补扫描范围条款；2026-12-23 优化轮（fix skill v1.2 + commands/fix.md 收薄）：纯引擎态分支、Step 5 反向验证/项目校验脚本/同一失败 3 轮不收敛就停、Step 6 diff 自查/发版建议/报告命名 fix-{date}-{module}-{slug}.md、Step 3 小改免问阈值；新增工作流模板 engine/workflows/fix.dwf.ts（ZCode）与 dsh-fix.js（DSH）+ 模板测试"
 
   - id: multi-tool-tracks
     title: "多工具执行方式（工作流与多代理：Codex / Cursor / DSH 接入）"
