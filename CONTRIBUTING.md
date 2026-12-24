@@ -6,7 +6,8 @@ ai-project-engine 把「需求 → 设计 → 代码 → 验证」的工程方�
 
 | 依赖 | 版本 | 说明 |
 |---|---|---|
-| Node.js | ≥ 18（CI 用 22） | `engine/cli` 零运行时依赖；`engine/gui` 的测试与构建需要 `npm install` |
+| Node.js | ≥ 18（CI 用 22） | `engine/cli` 零运行时依赖 |
+| pnpm | 12（需 Node ≥ 22；版本由 `engine/gui/package.json` 的 `packageManager` 钉住） | `engine/gui` 的测试与构建需要 `pnpm install` |
 | .NET SDK | 10（见 [`global.json`](global.json)） | 只在改 WinUI 桌面客户端（`engine/gui-winui/`）时需要 |
 | Git Bash / PowerShell | — | WinUI 的构建与冒烟脚本在 Windows 上执行 |
 
@@ -15,7 +16,7 @@ ai-project-engine 把「需求 → 设计 → 代码 → 验证」的工程方�
 cd engine/cli && node --test
 
 # GUI 测试
-cd engine/gui && npm install && npm test
+cd engine/gui && pnpm install && pnpm test
 
 # 引擎清单与纯文本规则自检（C-09 等）
 node engine/cli/bin/engine-cli.js check <profile> --root .
@@ -50,7 +51,7 @@ profiles/                随引擎分发的技术栈 profile（type=techstack）
 ## 测试与门禁
 
 - 改了 `engine/cli`：在 `engine/cli` 下跑 `node --test`，新行为要有 e2e 测试（`engine/cli/test/*.test.js`）
-- 改了 `engine/gui`：在 `engine/gui` 下跑 `npm test` 与 `npm run build`
+- 改了 `engine/gui`：在 `engine/gui` 下跑 `pnpm test` 与 `pnpm run build`
 - 改了 `engine/gui-winui`：`dotnet build engine/gui-winui/EngineGuiWinUI.csproj`；发布面有变时跑 `engine/gui-winui/tools/smoke.ps1`（隔离冒烟）
 - 改了随发技术栈：`engine-manifest.json` 的 `ownership.engine` 要包含 `profiles/<栈>/`，并跑 `node engine/cli/bin/engine-cli.js check <栈> --root .`
 - 发版相关：见 [RELEASING.md](RELEASING.md)

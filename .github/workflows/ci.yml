@@ -22,14 +22,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: engine/gui/package-lock.json
+          cache: pnpm
+          cache-dependency-path: engine/gui/pnpm-lock.yaml
       - name: check-res-keys（WinUI 双语串表）
         run: node engine/gui-winui/tools/check-res-keys.mjs
       - name: engine-cli 测试
         run: cd engine/cli && node --test
       - name: 工作台测试
-        run: cd engine/gui && npm ci --no-audit --no-fund && npm test
+        run: cd engine/gui && pnpm install --frozen-lockfile && pnpm test

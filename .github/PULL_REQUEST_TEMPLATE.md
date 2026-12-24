@@ -7,7 +7,7 @@
 ## 验证
 
 - [ ] 改了 `engine/cli`：`cd engine/cli && node --test`
-- [ ] 改了 `engine/gui`：`cd engine/gui && npm test`（改前端时再跑 `npm run build`）
+- [ ] 改了 `engine/gui`：`cd engine/gui && pnpm test`（改前端时再跑 `pnpm run build`）
 - [ ] 改了 `engine/gui-winui`：`dotnet build engine/gui-winui/EngineGuiWinUI.csproj`；串表 `node engine/gui-winui/tools/check-res-keys.mjs`
 - [ ] 改了随发栈或引擎核心文本：`node engine/cli/bin/engine-cli.js check <profile> --root .`
 - [ ] 改了用户可见行为：同步更新 README / 手册（DR-03）

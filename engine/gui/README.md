@@ -2,7 +2,7 @@
 
 三视图工作台：**项目列表（只读卡片）→ 项目详情（状态与操作 / 激活 / 文档）+ 全局设置（引擎位置）**。
 每仓实时读取引擎版本 / 激活链 / doctor 判定；文档视图承接原 doc-center 能力（树 / markdown 渲染 /
-INDEX 状态板 / 全文搜索 / mermaid 图）。**Electron 已退场**（00-decisions D-2/D-6），**Tauri 壳已移除**（2026-12-21）：桌面客户端改为 WinUI 3 原生客户端（`engine/gui-winui/`）；本工作台是浏览器形态（`npm start` / `npm run app` 的 `--app` 窗口），用于开发调试。
+INDEX 状态板 / 全文搜索 / mermaid 图）。**Electron 已退场**（00-decisions D-2/D-6），**Tauri 壳已移除**（2026-12-21）：桌面客户端改为 WinUI 3 原生客户端（`engine/gui-winui/`）；本工作台是浏览器形态（`pnpm start` / `pnpm run app` 的 `--app` 窗口），用于开发调试。
 
 ```
 server.js        零依赖 HTTP 服务（127.0.0.1）：API + www-dist 静态层（未构建返回降级页）+ --open[=app] 启动器
@@ -12,7 +12,7 @@ lib/docs.js      文档域：树（根目录约定文档单独成节）/ 单篇�
 lib/opensource.js  开源自动识别（只看项目根目录的许可证文件与 package.json 的 license 字段；纯函数、不抛错）
 lib/md.js        极简 markdown → HTML 渲染器（XSS 安全：输入整体转义，仅生成受控标签）
 src/             Vue 3 前端（Vite + SFC：App/ListView/DetailView[Ops·Activate·Docs]/SettingsView）
-www-dist/        构建产物（gitignore；npm run build 产出）
+www-dist/        构建产物（gitignore；pnpm run build 产出）
 index.html / vite.config.js   Vite 入口与构建/代理配置（/vendor/* 构建期外置）
 ```
 
@@ -24,11 +24,14 @@ index.html / vite.config.js   Vite 入口与构建/代理配置（/vendor/* 构�
 
 ## 用法
 
+以下 `pnpm` 命令在 `engine/gui/` 下执行（需 Node.js 22+ 与 pnpm 12，版本由 `package.json` 的 `packageManager` 钉住）。
+
 ```
-npm run build                                # 构建 Vue 前端 → www-dist/（首次/改动后必须）
+pnpm install --frozen-lockfile               # 安装依赖（首次 / 锁文件变更后）
+pnpm run build                               # 构建 Vue 前端 → www-dist/（首次/改动后必须）
 node engine/gui/server.js [--port 47730]     # 打开 http://127.0.0.1:47730
-npm run app                                  # server + 自动打开 Edge/Chrome --app 独立窗口（端口占用则复用实例）
-npm run dev                                  # 开发模式（Vite :5173 热更新，/api 与 /vendor 代理到 47730）
+pnpm run app                                 # server + 自动打开 Edge/Chrome --app 独立窗口（端口占用则复用实例）
+pnpm run dev                                 # 开发模式（Vite :5173 热更新，/api 与 /vendor 代理到 47730）
 ```
 
 - **列表页**：卡片只读摘要（doctor 徽章/激活链/开源标签），整卡点击进详情；hover 显现「移除」。
@@ -75,12 +78,12 @@ npm run dev                                  # 开发模式（Vite :5173 热更�
 ## 测试
 
 ```
-cd engine/gui && npm test     # node --test，101 例（API 契约层与静态层双态断言；与前端实现解耦）
+cd engine/gui && pnpm test    # node --test，101 例（API 契约层与静态层双态断言；与前端实现解耦）
 cd engine/cli && npm test     # 111 例（core 契约：doctor/check/组合激活/门禁）
 ```
 
 ## 依赖说明
 
 - 运行时依赖 `mermaid`（唯一；文档视图画图，MIT）
-- devDependencies：`vue` / `vite` / `@vitejs/plugin-vue`（构建期；`npm run build` 打包进 www-dist）
+- devDependencies：`vue` / `vite` / `@vitejs/plugin-vue`（构建期；`pnpm run build` 打包进 www-dist）
 - 未构建 dist 时：API 全部可用，页面返回构建提示页
