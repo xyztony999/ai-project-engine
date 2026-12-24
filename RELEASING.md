@@ -70,7 +70,7 @@
 2. **查最新版本**：`git tag --list 'v*'`、`gh release list`，避免撞号。
 3. **版本三处同步 bump**：`engine-manifest.json` / `engine/cli/package.json` / `engine/gui/package.json`。
 4. **判断要不要客户端发版**：看本次发布是否动到 `engine-root` 闭包（`engine/gui/**`、`engine/cli/lib/**`、`engine/doc-center/**`、`profiles/**`、`engine-manifest.json`）——动了就按 B 同步发一个 `client-v*`（客户端版本号未 bump 则一并 bump），把新引擎闭包装进 zip/安装包；只改 `.claude/` 就不需要客户端发版。
-5. **测试全绿**：`cd engine/cli && node --test`；改了 GUI 工作台时 `cd engine/gui && npm test`。
+5. **测试全绿**：`cd engine/cli && node --test`；改了 GUI 工作台时 `cd engine/gui && pnpm test`。
 6. **同步文档（DR-03）**：功能/用法有变化时更新 `README.md`（版本、功能清单、随发栈表）与相关手册；本文件的版本基线与机制变化同步。
 7. **核对随发栈登记（改了栈时）**：`engine-manifest.json` 的 `ownership.engine` 必须包含 `profiles/<栈名>/`（`/stack adopt|scaffold` 自动登记）；可跑 `pack --target payload --out <临时目录>` 抽查 `payload/profiles/`。
 8. **提交并推送 `main`**，等 main 上的 `build-winui` 变绿（它同时验证引擎闭包与 Windows 客户端构建）。

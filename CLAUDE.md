@@ -30,10 +30,10 @@ D0:需求澄清 → D1:架构设计 → D2:PRD → D3:API/契约设计 → D4:�
 ## 引擎自身开发速览
 
 - 管理客户端：`engine/cli/`（doctor/list/check/use/off/sync，`--root`/`--json`/退出码门禁；`node engine/cli/bin/engine-cli.js help`）
-- 跨项目工作台：`engine/gui/`（浏览器形态·开发调试：`npm start` → http://127.0.0.1:47730）；桌面客户端 `engine/gui-winui/`（WinUI 3 原生，Tauri 壳已移除）
+- 跨项目工作台：`engine/gui/`（浏览器形态·开发调试：`pnpm start` → http://127.0.0.1:47730；包管理器为 pnpm 12，版本由 `engine/gui/package.json` 的 `packageManager` 钉住）；桌面客户端 `engine/gui-winui/`（WinUI 3 原生，Tauri 壳已移除）
 - 引擎清单：`engine-manifest.json`（引擎根标记 + `{engine.*}` 槽位解析源 + 分发所有权，doctor D-14 校验）
 - 打包链：`engine-cli pack [--out <目录>] [--target payload|zcode|claude|all]`（P3 双壳，产物 dist/）
-- 测试：`cd engine/cli && npm test`；`cd engine/gui && npm test`
+- 测试：`cd engine/cli && npm test`；`cd engine/gui && pnpm test`
 - 手册引用一律用 `{engine.doc.*}` 槽位（解析规则：`.claude/rules/engine-rules.md`「引擎根解析」）
 
 ## 文档

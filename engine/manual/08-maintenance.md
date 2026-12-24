@@ -20,7 +20,7 @@
 **引擎发版（插件 / 市场，tag `v<引擎版本>`）**
 
 ```
-改代码 → 测试全绿（engine/cli: node --test；engine/gui: npm test）
+改代码 → 测试全绿（engine/cli: node --test；engine/gui: pnpm test）
 → 三处版本同步 bump（engine-manifest.json / engine/cli/package.json / engine/gui/package.json）
 → 有功能/用法变化时同步 README
 → 提交推送 main
