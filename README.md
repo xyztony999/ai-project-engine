@@ -29,10 +29,10 @@
 - **轻量修复 `/fix`**：已交付模块里的单个问题或小改动只改受影响面、只做轻量验证，不重跑整条流水线
 - **三层规则叠加**：引擎纪律（L1）⊕ 技术栈规则（L2）⊕ 业务规则（L3），Gate 检查按激活链组装
 - **可插拔 Profile 契约**：`/profile use` 一键激活「业务知识库 + N 个技术栈」组合，symlink/copy 双模式挂载，幂等可回退
-- **文档中心**：工作台「文档视图」+ 老版功能视图独立页（`/doc-center/`），设计产物自动建树浏览
+- **文档中心**：桌面客户端「文档」页（树 / Markdown 阅读编辑 / 搜索 / 引用反链）与「领域」页（功能视图），设计产物自动建树浏览
 - **插件分发**：`engine-cli pack` 按 manifest 打包 payload/zcode/claude/codex/market 五种分发目标
 - **执行方式三轨**：会话编排 / 多代理 / 工作流（ZCode 动态工作流与 DSH workflow 工具，模板在 `engine/workflows/`）
-- **跨项目工作台 + 桌面客户端**：多仓状态板、孵化向导（可生成开源架子）、技术栈管理、开源标记（自动识别 + 手动标注）、文档树（按项目文档 / 引擎手册 / profile 分组）、功能模块列表（进度卡片 / 清单表 / 状态看板三种显示形态）、明暗主题（WinUI 3 原生 Windows 客户端，Releases 分发安装包）、客户端检查新版本（客户端线 + 引擎线提示）与内置引擎版本提示
+- **桌面客户端（WinUI 3 原生 Windows 客户端）**：多仓状态板、孵化向导（可生成开源架子）、技术栈管理、开源标记（自动识别 + 手动标注）、文档树（按项目文档 / 引擎手册 / profile 分组）、功能模块列表（进度卡片 / 清单表 / 状态看板三种显示形态）、明暗主题、客户端检查新版本（客户端线 + 引擎线提示）与内置引擎版本提示；GitHub Releases 分发安装包与便携版
 
 ## 界面
 
@@ -52,8 +52,7 @@ cd ai-project-engine
 # 1) 体检：引擎清单/挂载/槽位解析
 node engine/cli/bin/engine-cli.js doctor
 
-# 2) 起工作台：浏览器打开 http://127.0.0.1:47730
-node engine/gui/server.js
+# 2) 桌面客户端：从 GitHub Releases 下载安装包或便携版（自带本机服务与引擎副本，不用另起服务）
 
 # 3) 在 AI 编码代理里启动流水线
 /pipeline "订单管理模块"        # 冷启动：D0 需求澄清 → D1 架构 → D2 PRD → D3 API → D4 交互 → Gate 1 → B/F 编码 → Gate 2
@@ -69,11 +68,11 @@ node engine/gui/server.js
 | 方法论技能与命令 | `.claude/` | `/pipeline` `/design` `/fix` `/feature` `/validate` `/review` `/profile` `/stack` 命令、engine-rules 规则、design/validation/fix/review 技能、pipeline 编排代理 |
 | 技术栈 profiles | `profiles/` | 15 个随引擎分发的技术栈规范包（见下表） |
 | 管理客户端 | `engine/cli/` | engine-cli：doctor/list/check/use/off/sync/pack/stack/doccenter/release，零运行时依赖，Node ≥ 18 |
-| 跨项目工作台 | `engine/gui/` | Vue 3 + Vite 工作台（多仓状态板/孵化向导/技术栈管理/文档中心），`node engine/gui/server.js` 启动 |
+| 本机服务 | `engine/gui/` | 桌面客户端使用的本机 HTTP 服务（`server.js` + `lib/**`，只监听 127.0.0.1）；旧 Vue 浏览器工作台已于 2026-12-25 退役，不再提供浏览器界面 |
 | 桌面客户端 | `engine/gui-winui/` | WinUI 3 原生 Windows 客户端（自包含，免装 Node.js），GitHub Releases 分发便携 zip 与 Inno Setup 安装包；关于页可检查更新并给出下载入口 |
 | 操作手册 | `engine/manual/` | 8 章按使用旅程编排（上手/概念/命令速查/工作台/接项目/技术栈/工作流/维护） |
 | 设计文档集 | `engine/design/` | 各能力批次的设计/报告归档（设计过程记录，实施依据） |
-| 老版文档中心 | `engine/doc-center/` | 独立页（功能视图/文档视图），由工作台挂载于 `/doc-center/`，第三方库见其 [NOTICE](engine/doc-center/NOTICE.md) |
+| 老版文档中心 | `engine/doc-center/` | 历史独立页（功能视图/文档视图），由本机服务挂载于 `/doc-center/`；桌面客户端不消费，第三方库见其 [NOTICE](engine/doc-center/NOTICE.md) |
 
 ## 技术栈 Profiles
 
@@ -97,7 +96,7 @@ node engine/gui/server.js
 
 ## 文档
 
-- **操作手册（推荐入口）**：[engine/manual/README.md](engine/manual/README.md)——8 章按使用旅程编排；一处落盘三渠道生效（GitHub 浏览 · 工作台「文档」页 · 随插件 payload 分发）
+- **操作手册（推荐入口）**：[engine/manual/README.md](engine/manual/README.md)——8 章按使用旅程编排；一处落盘三渠道生效（GitHub 浏览 · 桌面客户端「文档」页 · 随插件 payload 分发）
 - **引擎规格**：[engine/README.md](engine/README.md)——流水线定义 / Profile 契约 / 接入指南 / 执行方式适配等
 - **状态索引**：[engine/INDEX.md](engine/INDEX.md)——引擎自身模块与批次状态
 - **发版规定**：[RELEASING.md](RELEASING.md)

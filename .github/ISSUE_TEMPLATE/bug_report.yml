@@ -15,7 +15,7 @@ body:
         - 插件（ZCode / Claude Code / Codex / Cursor / DSH）
         - WinUI 桌面客户端
         - engine-cli
-        - 工作台（浏览器，engine/gui）
+        - 本机服务（engine/gui）
         - 技能 / 规则 / 流水线方法论文档
         - 随发技术栈（profiles/）
         - 文档 / 手册

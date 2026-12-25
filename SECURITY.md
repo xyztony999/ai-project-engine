@@ -14,7 +14,7 @@
 
 ## 范围
 
-适用：本仓（引擎 `.claude/` 资产、`engine-cli`、工作台、WinUI 桌面客户端）与插件市场仓
+适用：本仓（引擎 `.claude/` 资产、`engine-cli`、本机服务、WinUI 桌面客户端）与插件市场仓
 `ai-project-engine-marketplace`。
 不在范围：你自己项目里的业务代码；第三方依赖的漏洞请报给上游（也欢迎顺带告诉我们）。
 

@@ -42,8 +42,8 @@ Highlights:
 - **Lightweight fix `/fix`**: single-issue or small change on a delivered module — only the affected surface, quick verification
 - **Three-layer rules**: engine rules (L1) ⊕ stack rules (L2) ⊕ business rules (L3), assembled by the active chain
 - **Pluggable profile contract**: `/profile use` activates "business knowledge base + N tech stacks" in one step
-- **Workbench + desktop client**: cross-project dashboard, project incubator, stack manager, open-source marking,
-  docs tree, domain view, feature-module views, light/dark themes — native WinUI 3 client plus a browser workbench (dev)
+- **Desktop client (native WinUI 3)**: cross-project dashboard, project incubator, stack manager, open-source marking,
+  docs tree, domain view, feature-module views, light/dark themes, update checks — installer and portable zip on GitHub Releases
 - **Plugin distribution**: `engine-cli pack` builds payload / zcode / claude / codex / market targets; the plugin market is
   published to [`ai-project-engine-marketplace`](https://github.com/xyztony999/ai-project-engine-marketplace) (public, MIT)
 
@@ -57,8 +57,8 @@ cd ai-project-engine
 # 1) Self-check: manifest / mounts / slots
 node engine/cli/bin/engine-cli.js doctor
 
-# 2) Start the browser workbench: http://127.0.0.1:47730
-node engine/gui/server.js
+# 2) Desktop client: download the Installer or portable zip from GitHub Releases
+#    (it bundles the local service and an engine copy — no separate server to start)
 
 # 3) Start a pipeline inside your AI coding agent
 /pipeline "order management module"
@@ -76,7 +76,7 @@ See the [manual](engine/manual/README.md) (Chinese) for the full journey.
 | Methodology skills & commands | `.claude/` | `/pipeline` `/design` `/fix` `/feature` `/validate` `/review` `/profile` `/stack`, engine rules, design / validation / fix / review skills, pipeline agent |
 | Tech-stack profiles | `profiles/` | 15 bundled stacks: vue3-engine, react-vite-web, node-nestjs-mongo, go-vue3, springboot-vue-web, go-core, node-cli, node-mcp, python-fastapi, electron-vue3, winui3, windows-winui3, android-java, dotnet-core, dotnet-desktop |
 | CLI | `engine/cli/` | engine-cli: doctor / list / check / use / off / sync / stack / doccenter / pack / release — zero runtime deps, Node >= 18 |
-| Browser workbench | `engine/gui/` | Vue 3 + Vite workbench (dev tool) — `node engine/gui/server.js` |
+| Local service | `engine/gui/` | local HTTP service used by the desktop client (`server.js` + `lib/**`, localhost only); the old Vue browser workbench was retired on 2026-12-25 |
 | Desktop client | `engine/gui-winui/` | native WinUI 3 client (self-contained; no Node.js needed) — portable zip + Inno Setup installer via Releases |
 | Workflows | `engine/workflows/` | workflow templates for ZCode dynamic workflows and DSH |
 | Design records | `engine/design/` | design/report archive per capability batch |

@@ -6,9 +6,9 @@ Windows 客户端：全原生 XAML 应用（WebView2 承载页已随第一期骨
 功能模块区设计 `engine/design/engine-gui-project-modules/00-decisions.md`（D-PM-1~13，WinUI 实施记录同目录 12 号）。
 版本检查与启动失败分因设计 `engine/design/engine-gui-update-check/00-decisions.md`（D-UC-1~15，WinUI 实施记录同目录 12 号）。
 **P2–P6 交付总览与逐期真机验收清单：同目录 `29-summary-p2-p6.md`**（Gate 2 四轮终态 PASS）。
-发布主产物已于 v1.1.0 切换到本客户端，并走独立版本线：版本真源 = 本目录 `EngineGuiWinUI.csproj` 的 `<Version>`（当前 1.2612.0），
+发布主产物已于 v1.1.0 切换到本客户端，并走独立版本线：版本真源 = 本目录 `EngineGuiWinUI.csproj` 的 `<Version>`（当前 1.2612.2），
 `client-v*` tag 生成正式 Release，`main` 推送与手动触发只构建并上传 Actions 构建产物（不建 Release，见 `RELEASING.md`）；
-Tauri 壳（`engine/gui/src-tauri/`）已于 2026-12-21 移除；Vue 界面源码保留，作为浏览器工作台（开发调试）。
+Tauri 壳（`engine/gui/src-tauri/`）已于 2026-12-21 移除，Vue 浏览器工作台已于 2026-12-25 退役（`engine/gui/src`、构建配置与仅前端测试一并删除）；`engine/gui/` 只保留本机服务 `server.js` + `lib/**`。
 
 ## 工程结构（D-WN-1）
 
@@ -120,8 +120,8 @@ engine/gui-winui/
                                       #   想法文件导入三态；开源开关与许可证步（MIT / Apache-2.0、版权人、一句话简介）；创建成功跳新项目详情）
   Strings/{zh-CN,en-US}/Resources.json  # 双语串表（D-WN-5；实施期 resw→JSON 替换，见 LocalizationService.cs 头注）
   tools/
-    check-res-keys.mjs                 # 双语串表校验 v2（键集/占位符/en纯净度/与 Vue 底稿对账/引用完备/零死键/
-                                      #   代码硬编码/术语锁定等 14 条规则，D-P6-6；node 运行，exit 0=通过）
+    check-res-keys.mjs                 # 双语串表校验 v2（键集/占位符/en纯净度/与冻结 Vue 字典快照对账/引用完备/零死键/
+                                      #   代码硬编码/术语锁定等 14 条规则，D-P6-6；快照在 tools/vue-lang-baseline/，node 运行，exit 0=通过）
     smoke.ps1                         # 发布态隔离冒烟（D-WN-9 契约，exit 0=通过）
     smoke-ui.ps1                      # 元素级冒烟（FlaUI/UIA3 驱动隔离实例，D-WN-9.3，exit 0=通过）
     smoke-ui/SmokeUi.csproj           # ↑ 的 dev-only 驱动工程（不进应用编译面/发布闭包）
@@ -133,7 +133,7 @@ engine/gui-winui/
 # 构建（门禁命令，零错误）
 "C:/Program Files/dotnet/dotnet.exe" build engine/gui-winui -c Release
 
-# 发布（单目录自包含；无需先构建 Vue 前端——www-dist 已移出闭包）
+# 发布（单目录自包含；旧 Vue 前端已退役，闭包只带本机服务 server.js + lib/**）
 "C:/Program Files/dotnet/dotnet.exe" publish engine/gui-winui -c Release -o <独立目录>
 
 # 隔离冒烟（独立目录/端口/Mutex/家目录，绝不触碰用户实例）
@@ -161,7 +161,7 @@ node engine/gui-winui/tools/check-res-keys.mjs
 #     反向验证专用）：OS-01…OS-30（列表卡与详情页头开源芯片、详情「开源标注」三选面板与手动优先、添加页开关与
 #     按识别结果预勾、向导开源开关与许可证步、界面向导孵化开源/非开源两路、文档树第一节四个根文档、切 en 与
 #     切回中文、不可读行、收尾；夹具 os-open/os-pkg/os-plain/os-lic/os-nolic/os-ui/os-plain2 全部建在隔离目录；
-#     不覆盖：悬停说明（UIA 不暴露）、添加页识别中/失败两态（本机回环毫秒级完成，由 Vue 走查覆盖））；段首先定
+#     不覆盖：悬停说明（UIA 不暴露）、添加页识别中/失败两态（本机回环毫秒级完成，原由 Vue 走查覆盖，旧客户端已退役；服务端识别逻辑由 gui 测试覆盖））；段首先定
 #     窗口尺寸（1440×1700 逻辑 × 系统缩放）；--osonly 预写 onboarded=true + defaultParentDir=<home>\os-projects +
 #     lang=zh-CN；
 #   - 第九期追加 UC 段（版本检查与启动失败分因，engine-gui-update-check 00-decisions v1.1 D-UC-12；`--uconly`
@@ -322,13 +322,14 @@ CommunityToolkit.Mvvm 8.4.0 的 Roslyn 分析器变体不对，见 15-design-p6.
 ## 本地化（D-WN-5，实施期机制替换版）
 
 - 双语 JSON 串表成对（zh-CN 缺省 + en-US，EmbeddedResource 随程序集分发），键集校验脚本锁回归；
-  文案事实源=zh-CN.mjs 逐字搬运。resw→JSON 的替换缘由（本机 makepri RESW indexer 失效）见
+  文案底稿=已冻结的 Vue 字典快照（原 zh-CN.mjs，2026-12-25 随旧客户端退役固化在 `tools/vue-lang-baseline/`）。resw→JSON 的替换缘由（本机 makepri RESW indexer 失效）见
   LocalizationService.cs 头注与 02-impl-pages.md §5。
 - 语言三值=服务端 settings.lang（auto|zh-CN|en），auto=系统显示语言归一（zh*→zh-CN、其余→en-US）；
   语言切换显式 SetLanguage（不依赖 PrimaryLanguageOverride，#1687 语义不变）。
 - 切换后外壳重建当前页刷新文案（页面重建粒度，整应用重载列为后续优化）。
 - 版本检查与启动失败缺引擎的 16 条新键（engine-gui-update-check D-UC-7）全部列进 `tools/check-res-keys.mjs` 的
-  `ZH_NATIVE_ONLY`（Vue 过渡客户端本轮不改；zh 原生独有的键 en 自由，R5/R6 对账规则不变）。
+  `ZH_NATIVE_ONLY`（zh 原生独有的键 en 自由）。R5/R6 原先读 Vue 字典，Vue 浏览器客户端 2026-12-25 退役后改读
+  `tools/vue-lang-baseline/{zh-CN,en}.mjs` 冻结快照（15-design-p6.md §4.7 的 R-13 兑现），14 条规则不变。
 
 ## 实施期根因修复（元素级冒烟抓获，02-impl-pages.md §6）
 

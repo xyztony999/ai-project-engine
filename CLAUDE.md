@@ -1,6 +1,6 @@
 # ai-project-engine — AI 工程化流水线引擎（纯引擎仓）
 
-引擎本体：方法论技能与命令（`.claude/`）+ 引擎手册（`engine/`）+ 技术栈 profile（`profiles/`）+ 管理客户端（`engine/cli/`）与跨项目工作台（`engine/gui/`）。业务项目不驻留本仓——新项目在此孵化（`/profile create` → `/profile kb` → …），代码仓成型后 profile 整体迁出独立成仓。
+引擎本体：方法论技能与命令（`.claude/`）+ 引擎手册（`engine/`）+ 技术栈 profile（`profiles/`）+ 管理客户端（`engine/cli/`）、桌面客户端（`engine/gui-winui/`）与它用的本机服务（`engine/gui/`）。业务项目不驻留本仓——新项目在此孵化（`/profile create` → `/profile kb` → …），代码仓成型后 profile 整体迁出独立成仓。
 
 ## 流水线
 
@@ -30,7 +30,8 @@ D0:需求澄清 → D1:架构设计 → D2:PRD → D3:API/契约设计 → D4:�
 ## 引擎自身开发速览
 
 - 管理客户端：`engine/cli/`（doctor/list/check/use/off/sync，`--root`/`--json`/退出码门禁；`node engine/cli/bin/engine-cli.js help`）
-- 跨项目工作台：`engine/gui/`（浏览器形态·开发调试：`pnpm start` → http://127.0.0.1:47730；包管理器为 pnpm 12，版本由 `engine/gui/package.json` 的 `packageManager` 钉住）；桌面客户端 `engine/gui-winui/`（WinUI 3 原生，Tauri 壳已移除）
+- 本机服务：`engine/gui/`（桌面客户端用的本机 HTTP API；`pnpm start` 或 `node engine/gui/server.js --port 47730`；包管理器为 pnpm 12，版本由 `engine/gui/package.json` 的 `packageManager` 钉住；旧 Vue 浏览器工作台与 Tauri 壳均已退役）
+- 桌面客户端：`engine/gui-winui/`（WinUI 3 原生 Windows 客户端，构建/发布/冒烟见其 README）
 - 引擎清单：`engine-manifest.json`（引擎根标记 + `{engine.*}` 槽位解析源 + 分发所有权，doctor D-14 校验）
 - 打包链：`engine-cli pack [--out <目录>] [--target payload|zcode|claude|all]`（P3 双壳，产物 dist/）
 - 测试：`cd engine/cli && npm test`；`cd engine/gui && pnpm test`

@@ -7,7 +7,7 @@ ai-project-engine 把「需求 → 设计 → 代码 → 验证」的工程方�
 | 依赖 | 版本 | 说明 |
 |---|---|---|
 | Node.js | ≥ 18（CI 用 22） | `engine/cli` 零运行时依赖 |
-| pnpm | 12（需 Node ≥ 22；版本由 `engine/gui/package.json` 的 `packageManager` 钉住） | `engine/gui` 的测试与构建需要 `pnpm install` |
+| pnpm | 12（需 Node ≥ 22；版本由 `engine/gui/package.json` 的 `packageManager` 钉住） | `engine/gui` 本机服务的测试需要 `pnpm install`（只剩 highlight.js 一个依赖） |
 | .NET SDK | 10（见 [`global.json`](global.json)） | 只在改 WinUI 桌面客户端（`engine/gui-winui/`）时需要 |
 | Git Bash / PowerShell | — | WinUI 的构建与冒烟脚本在 Windows 上执行 |
 
@@ -15,7 +15,7 @@ ai-project-engine 把「需求 → 设计 → 代码 → 验证」的工程方�
 # CLI 测试（全量，含版本号三处同步断言）
 cd engine/cli && node --test
 
-# GUI 测试
+# 本机服务测试
 cd engine/gui && pnpm install && pnpm test
 
 # 引擎清单与纯文本规则自检（C-09 等）
@@ -31,7 +31,7 @@ node engine/cli/bin/engine-cli.js check <profile> --root .
   skills/                design / validation / fix / review
 engine/
   cli/                   engine-cli（doctor/list/check/use/off/sync/pack/stack/doccenter/release）与 e2e 测试
-  gui/                   Vue 3 + Vite 工作台（server.js 提供本机 HTTP 服务与文档中心挂载）
+  gui/                   本机 HTTP 服务（桌面客户端用；server.js + lib/**；旧 Vue 浏览器工作台已退役）
   gui-winui/             WinUI 3 原生 Windows 客户端（当前正式发布客户端）
   workflows/             ZCode / DSH 工作流模板
   manual/                操作手册（8 章）
@@ -51,7 +51,7 @@ profiles/                随引擎分发的技术栈 profile（type=techstack）
 ## 测试与门禁
 
 - 改了 `engine/cli`：在 `engine/cli` 下跑 `node --test`，新行为要有 e2e 测试（`engine/cli/test/*.test.js`）
-- 改了 `engine/gui`：在 `engine/gui` 下跑 `pnpm test` 与 `pnpm run build`
+- 改了 `engine/gui`：在 `engine/gui` 下跑 `pnpm test`（旧 Vue 前端已退役，没有构建步骤）
 - 改了 `engine/gui-winui`：`dotnet build engine/gui-winui/EngineGuiWinUI.csproj`；发布面有变时跑 `engine/gui-winui/tools/smoke.ps1`（隔离冒烟）
 - 改了随发技术栈：`engine-manifest.json` 的 `ownership.engine` 要包含 `profiles/<栈>/`，并跑 `node engine/cli/bin/engine-cli.js check <栈> --root .`
 - 发版相关：见 [RELEASING.md](RELEASING.md)

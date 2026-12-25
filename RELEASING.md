@@ -12,7 +12,7 @@
 
 影响随引擎分发内容的改动：
 
-- 引擎资产：`.claude/`（命令、规则、技能、代理）、`engine/`（CLI、GUI 工作台、工作流模板、手册等）、`profiles/`（随发技术栈）
+- 引擎资产：`.claude/`（命令、规则、技能、代理）、`engine/`（CLI、桌面客户端本机服务、工作流模板、手册等）、`profiles/`（随发技术栈）
 - 影响打包产物的脚本与配置（`engine/cli/lib/pack.js`、`engine/cli/lib/dsh-skill.js` 等）
 - 这些改动可以攒批，一次发一个版本，不逢 commit 必发
 - 动到 `engine-root` 闭包（`engine/gui/**`、`engine/cli/lib/**`、`engine/doc-center/**`、`profiles/**`、`engine-manifest.json`）的引擎改动，除了发引擎版本，**还必须随一次 `client-v*` 发版**把新闭包装进桌面客户端——否则客户端内置引擎停在旧版本；只改 `.claude/` 的引擎发布不需要客户端发版。
@@ -43,7 +43,7 @@
 - 必须是三段纯数字：客户端按 `^v?(\d+)\.(\d+)\.(\d+)$` 解析版本标签并逐段数值比较（`engine/gui-winui/Infrastructure/UpdateCheckCore.cs`），.NET `<Version>` 与插件清单也只认三段——写成 5 段或带横线会让已装的旧客户端认不出新版本
 - tag 名 `v<版本>`（如 `v1.2612.0`）；`publish-marketplace` 校验 tag 与 manifest 版本一致，不一致拒发
 - 当前基线：`1.2612.2`（此前 1.0.0 ~ 1.2.2 是语义化旧规则下的版本号）
-- `engine/gui/src-tauri/`（Tauri 壳）已于 2026-12-21 移除；Vue 浏览器工作台（`engine/gui/`）保留为开发调试形态，不发版
+- 老客户端已全部退役：`engine/gui/src-tauri/`（Tauri 壳）于 2026-12-21 移除，`engine/gui/src/`（Vue 浏览器工作台）及构建配置于 2026-12-25 移除；`engine/gui/` 只保留桌面客户端（`engine/gui-winui/`）使用的本机 HTTP 服务（`server.js` + `lib/**`），不发版
 
 ### 客户端版本（独立线）
 
@@ -70,7 +70,7 @@
 2. **查最新版本**：`git tag --list 'v*'`、`gh release list`，避免撞号。
 3. **版本三处同步 bump**：`engine-manifest.json` / `engine/cli/package.json` / `engine/gui/package.json`。
 4. **判断要不要客户端发版**：看本次发布是否动到 `engine-root` 闭包（`engine/gui/**`、`engine/cli/lib/**`、`engine/doc-center/**`、`profiles/**`、`engine-manifest.json`）——动了就按 B 同步发一个 `client-v*`（客户端版本号未 bump 则一并 bump），把新引擎闭包装进 zip/安装包；只改 `.claude/` 就不需要客户端发版。
-5. **测试全绿**：`cd engine/cli && node --test`；改了 GUI 工作台时 `cd engine/gui && pnpm test`。
+5. **测试全绿**：`cd engine/cli && node --test`；改了本机服务 `engine/gui` 时 `cd engine/gui && pnpm test`。
 6. **同步文档（DR-03）**：功能/用法有变化时更新 `README.md`（版本、功能清单、随发栈表）与相关手册；本文件的版本基线与机制变化同步。
 7. **核对随发栈登记（改了栈时）**：`engine-manifest.json` 的 `ownership.engine` 必须包含 `profiles/<栈名>/`（`/stack adopt|scaffold` 自动登记）；可跑 `pack --target payload --out <临时目录>` 抽查 `payload/profiles/`。
 8. **提交并推送 `main`**，等 main 上的 `build-winui` 变绿（它同时验证引擎闭包与 Windows 客户端构建）。
