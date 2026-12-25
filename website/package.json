@@ -1,0 +1,19 @@
+{
+  "name": "ai-project-engine-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Project Engine 官网与文档站（VitePress，部署到 Cloudflare Pages）",
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "license": "MIT",
+  "scripts": {
+    "sync": "node scripts/sync-docs.mjs",
+    "dev": "node scripts/sync-docs.mjs && vitepress dev",
+    "build": "node scripts/sync-docs.mjs && vitepress build",
+    "preview": "vitepress preview",
+    "deploy": "node scripts/sync-docs.mjs && vitepress build && npx --yes wrangler pages deploy .vitepress/dist --project-name=ai-project-engine --branch=main --commit-dirty=true"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}

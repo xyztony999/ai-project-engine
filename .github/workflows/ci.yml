@@ -1,7 +1,8 @@
 # ci：主干与 PR 的测试门禁（不进任何发布位置）
 # 触发：push main / pull_request
-# 内容：WinUI 双语串表校验 + engine-cli 测试 + 本机服务测试（纯 Node，无需 .NET）
-# 正式 Release / 市场发布仍分别由 build-winui.yml（client-v* tag）与 publish-marketplace.yml（v* tag）负责。
+# 内容：WinUI 双语串表校验 + engine-cli 测试 + 本机服务测试 + 官网与文档站构建（纯 Node，无需 .NET）
+# 正式 Release / 市场发布仍分别由 build-winui.yml（client-v* tag）与 publish-marketplace.yml（v* tag）负责；
+# 官网部署由 deploy-website.yml 负责（需要 CLOUDFLARE_API_TOKEN secret，未配置时只构建不部署）。
 name: ci
 
 on:
@@ -29,10 +30,14 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-          cache-dependency-path: engine/gui/pnpm-lock.yaml
+          cache-dependency-path: |
+            engine/gui/pnpm-lock.yaml
+            website/pnpm-lock.yaml
       - name: check-res-keys（WinUI 双语串表）
         run: node engine/gui-winui/tools/check-res-keys.mjs
       - name: engine-cli 测试
         run: cd engine/cli && node --test
       - name: 本机服务测试
         run: cd engine/gui && pnpm install --frozen-lockfile && pnpm test
+      - name: 官网与文档站构建（website）
+        run: cd website && pnpm install --frozen-lockfile && pnpm build

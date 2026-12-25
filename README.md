@@ -4,6 +4,8 @@
 
 **AI 工程化流水线引擎**——把「需求 → 设计 → 代码 → 验证」的完整工程方法打包成可复用、可分发的引擎资产，驱动 AI 编码代理端到端交付真实项目。
 
+**官网与文档站**：[engine.tonyxyz.com](https://engine.tonyxyz.com)（在线看手册、引擎规格、技术栈与下载）
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![ci](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/xyztony999/ai-project-engine)](https://github.com/xyztony999/ai-project-engine/releases)
@@ -71,6 +73,7 @@ node engine/cli/bin/engine-cli.js doctor
 | 本机服务 | `engine/gui/` | 桌面客户端使用的本机 HTTP 服务（`server.js` + `lib/**`，只监听 127.0.0.1）；旧 Vue 浏览器工作台已于 2026-12-25 退役，不再提供浏览器界面 |
 | 桌面客户端 | `engine/gui-winui/` | WinUI 3 原生 Windows 客户端（自包含，免装 Node.js），GitHub Releases 分发便携 zip 与 Inno Setup 安装包；关于页可检查更新并给出下载入口 |
 | 操作手册 | `engine/manual/` | 8 章按使用旅程编排（上手/概念/命令速查/工作台/接项目/技术栈/工作流/维护） |
+| 官网与文档站 | `website/` | VitePress 站点，部署在 Cloudflare Pages（<https://engine.tonyxyz.com>）；文档正文从 `engine/manual/` 等源同步，不手抄 |
 | 设计文档集 | `engine/design/` | 各能力批次的设计/报告归档（设计过程记录，实施依据） |
 | 老版文档中心 | `engine/doc-center/` | 历史独立页（功能视图/文档视图），由本机服务挂载于 `/doc-center/`；桌面客户端不消费，第三方库见其 [NOTICE](engine/doc-center/NOTICE.md) |
 
@@ -96,6 +99,7 @@ node engine/cli/bin/engine-cli.js doctor
 
 ## 文档
 
+- **官网与文档站**：[engine.tonyxyz.com](https://engine.tonyxyz.com)——在线版本的操作手册、引擎规格、随发技术栈与下载页（英文先覆盖落地页与快速上手/命令速查）
 - **操作手册（推荐入口）**：[engine/manual/README.md](engine/manual/README.md)——8 章按使用旅程编排；一处落盘三渠道生效（GitHub 浏览 · 桌面客户端「文档」页 · 随插件 payload 分发）
 - **引擎规格**：[engine/README.md](engine/README.md)——流水线定义 / Profile 契约 / 接入指南 / 执行方式适配等
 - **状态索引**：[engine/INDEX.md](engine/INDEX.md)——引擎自身模块与批次状态

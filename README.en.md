@@ -5,6 +5,8 @@
 **An end-to-end engineering pipeline engine for AI coding agents** — packages the full "Requirement → Design → Code → Verify"
 methodology into reusable, distributable assets that drive AI coding agents to deliver real projects.
 
+**Website & docs**: <https://engine.tonyxyz.com> (Chinese manual and specs; English landing, quick start and command reference)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![ci](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/xyztony999/ai-project-engine)](https://github.com/xyztony999/ai-project-engine/releases)
@@ -80,9 +82,11 @@ See the [manual](engine/manual/README.md) (Chinese) for the full journey.
 | Desktop client | `engine/gui-winui/` | native WinUI 3 client (self-contained; no Node.js needed) — portable zip + Inno Setup installer via Releases |
 | Workflows | `engine/workflows/` | workflow templates for ZCode dynamic workflows and DSH |
 | Design records | `engine/design/` | design/report archive per capability batch |
+| Website & docs | `website/` | VitePress site deployed to Cloudflare Pages at <https://engine.tonyxyz.com>; doc bodies sync from `engine/manual/` and the specs |
 
 ## Docs
 
+- [Website & docs](https://engine.tonyxyz.com) — online manual, engine specs, bundled stacks and downloads
 - [Manual](engine/manual/README.md) (Chinese) — 8 chapters: quick start, concepts, command reference, workbench, new project, stacks, workflows, maintenance
 - [Engine specs](engine/README.md)
 - [Status index](engine/INDEX.md)

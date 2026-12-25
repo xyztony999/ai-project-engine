@@ -1,0 +1,58 @@
+# deploy-website：官网与文档站部署（website/ → Cloudflare Pages 项目 ai-project-engine）
+# 触发：push main（仅站点/文档源路径变化）或手动 workflow_dispatch
+# 前置 secrets（可选）：CLOUDFLARE_API_TOKEN（权限 Account → Cloudflare Pages → Edit）、CLOUDFLARE_ACCOUNT_ID
+# 未配置 CLOUDFLARE_API_TOKEN 时只构建验证、自动跳过部署步骤，不让 main 变红；配置方法见 website/README.md。
+name: deploy-website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - 'engine/manual/**'
+      - 'engine/01-pipeline-definition.md'
+      - 'engine/02-profile-spec.md'
+      - 'engine/03-extension-guide.md'
+      - 'engine/05-workflow-adapter.md'
+      - 'engine/07-profile-command-spec.md'
+      - 'RELEASING.md'
+      - 'profiles/*/profile.yaml'
+      - 'docs/screenshots/**'
+      - 'engine/brand/**'
+      - '.github/workflows/deploy-website.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-website
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: engine/gui/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: website/pnpm-lock.yaml
+      - name: 构建站点（同步手册与规格 → VitePress 构建）
+        run: cd website && pnpm install --frozen-lockfile && pnpm build
+      - name: 部署到 Cloudflare Pages
+        if: ${{ env.CF_TOKEN != '' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy website/.vitepress/dist --project-name=ai-project-engine --branch=main
+      - name: 未配置部署 Secrets 时提示
+        if: ${{ env.CF_TOKEN == '' }}
+        run: echo "CLOUDFLARE_API_TOKEN 未配置，跳过部署（仅验证构建）。配置方法见 website/README.md。"

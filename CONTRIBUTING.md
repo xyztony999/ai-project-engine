@@ -18,6 +18,9 @@ cd engine/cli && node --test
 # 本机服务测试
 cd engine/gui && pnpm install && pnpm test
 
+# 官网与文档站构建（改了 website/ 或 engine/manual/、引擎规格时）
+cd website && pnpm install && pnpm build
+
 # 引擎清单与纯文本规则自检（C-09 等）
 node engine/cli/bin/engine-cli.js check <profile> --root .
 ```
@@ -39,6 +42,7 @@ engine/
   INDEX.md               引擎自身模块与批次状态索引
 engine-manifest.json    引擎清单与分发所有权（ownership.engine 决定打进 payload 的资产）
 profiles/                随引擎分发的技术栈 profile（type=techstack）
+website/                 官网与文档站（VitePress；正文从 engine/manual/ 等源同步，部署 Cloudflare Pages）
 ```
 
 ## 分支与提交

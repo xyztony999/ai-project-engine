@@ -1,0 +1,12 @@
+node_modules/
+.vitepress/dist/
+.vitepress/cache/
+
+# 以下内容由 scripts/sync-docs.mjs 从仓库源同步生成，不入库（单一事实源在仓库根）
+content/guide/
+content/reference/*
+!content/reference/index.md
+content/stacks.md
+content/en/stacks.md
+content/public/brand/
+content/public/screenshots/
