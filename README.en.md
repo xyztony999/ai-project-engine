@@ -17,7 +17,7 @@ methodology into reusable, distributable assets that drive AI coding agents to d
 
 ## Screenshots
 
-WinUI 3 native desktop client (dark theme): collapsible left pane; theme toggle, settings and about live in the pane footer.
+WinUI 3 native desktop client (dark theme): brand title bar at the top (gradient logo tile, engine Workbench, theme toggle and window buttons on the right), collapsible left pane; settings and about live in the pane footer.
 
 | Pane expanded | Pane collapsed |
 | --- | --- |

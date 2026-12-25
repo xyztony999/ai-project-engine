@@ -77,11 +77,13 @@ engine/gui-winui/
   ViewModels/IncubateWizardViewModel.cs # 孵化向导 VM（第五期：字段校验、引擎目录、预览五行、字段建议、RunWizardAsync；
                                       #   开源：三步，开源时四步——版权人校验与一句话简介、预览追加开源文件 / 许可证版权人两行、开源载荷）
   Views/
-    MainWindow.xaml(.cs)              # 标题栏 + 左侧 NavigationView 窗格（项目/技术栈；底部菜单项：主题切换/设置/关于——
-                                      #   展开带文字、收起只剩图标）+ 窗格脚的引擎信息行（窗格没拉开时隐藏）+ Frame
-                                      #   + 顶部更新提示条 + Mica 降级链；新建入口在「项目」页头行（2026-12-13 方案 B）
-                                      #   导航页签改走 ItemInvoked（第二期，D-WN-13.2）+ 带参导航 NavigateToProject；
-                                      #   顶部更新提示条 UpdateBar（客户端新版本 / 内置引擎落后，可关闭，D-UC-8）
+    MainWindow.xaml(.cs)              # 自绘 40px 顶栏（2026-12-25 /fix，Vue 同款：渐变品牌砖 +「engine 工作台」+
+                                      #   顶栏右侧主题钮；extend-into-titlebar，系统 caption 按钮透过）+ 左侧 NavigationView
+                                      #   窗格（项目/技术栈；底部菜单项：设置/关于——展开带文字、收起只剩图标）+ 窗格脚的
+                                      #   引擎信息行（窗格没拉开时隐藏）+ Frame + 顶部更新提示条 + Mica 降级链；
+                                      #   新建入口在「项目」页头行（2026-12-13 方案 B）；导航页签走 ItemInvoked（第二期，
+                                      #   D-WN-13.2）+ 带参导航 NavigateToProject；UpdateBar（客户端新版本 / 内置引擎落后，
+                                      #   可关闭，D-UC-8）；系统不支持标题栏定制时回退系统标题栏
     PageBase.cs                       # 可复用页面基类（S()/ApplyStrings()/Api/Shell + InfoBar 开关
                                       #   + CaptureState/WindowTitle/ShowMsg，第二期）
     NavigationRegistry.cs             # 导航注册单一事实源（页签/非页签页；项目详情页归属「项目」页签，第二期）
@@ -173,11 +175,12 @@ node engine/gui-winui/tools/check-res-keys.mjs
 #     PID 核对、清临时目录、恢复语言/设置与隔离核对；StartShell 默认把 stub 地址写入全部子壳的
 #     ENGINE_GUI_UPDATE_API_BASE，产品默认匿名访问 GitHub API、不带 Authorization）；段首先定窗口
 #     （1440×1700 逻辑 × 系统缩放）；--uconly 预写 onboarded=true + defaultParentDir=<home>\uc-projects + lang=zh-CN；
-#   - 左侧窗格 /fix（2026-12-21）追加 PF 段（engine-gui-winui-native 30-design-shell-left-pane.md §4；`--pfonly`
-#     反向验证专用 / `smoke-ui.ps1 -PfOnly` 透传）：PF-01…PF-03（主题切换是底部菜单项——展开态整行带文字且排在
-#     设置之上、收起态与页签图标项同宽对齐且引擎信息行隐藏、UIA 触发与真实鼠标点击各切一次主题后高亮回到当前页签、
-#     展开复原）；同一几何判据并入 A–H 段的「窗格折叠回归」，全量跑也覆盖；--pfonly 预写 onboarded=true +
-#     defaultParentDir=<home>\pf-projects + lang=zh-CN；整包结果见 fix-2026-12-21-pane-footer-theme-item.md；
+#   - 顶栏 /fix（2026-12-25）重写 PF 段（engine-gui-winui-native 30-design-shell-left-pane.md §4；`--pfonly`
+#     反向验证专用 / `smoke-ui.ps1 -PfOnly` 透传）：PF-01…PF-03（自绘顶栏横跨窗口顶端、品牌名 engine + 品牌词取自
+#     串表、主题钮在顶栏右侧且名称随主题切换；窗格收起不改变顶栏几何、收起态引擎信息行隐藏；UIA 与真实鼠标点击各
+#     切一次主题、不抢页签高亮；窗格底部不得再有旧主题项；展开复原）；同一判据并入 A–H 段的「窗格折叠回归」，全量跑
+#     也覆盖；--pfonly 预写 onboarded=true + defaultParentDir=<home>\pf-projects + lang=zh-CN；整包结果见
+#     fix-2026-12-25-title-bar.md；
 #     P6 终态全量 237 ok / 0 FAIL（Gate 2 第 3/4 轮，2026-12-12 记载）；PM 段并入后本次整包实跑 265 ok / 0 FAIL
 #     （基线 239 + PM-01…PM-26 的 26 行；PM-27…PM-29 可选桩项未做桩记不覆盖 3 行，不计 ok/fail）；OS 段并入后
 #     整包实跑见下方实施记录 `engine/design/engine-gui-project-opensource/12-impl-winui.md`（OS-01…OS-30 共 30 行）；
