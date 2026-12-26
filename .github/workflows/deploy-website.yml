@@ -16,7 +16,7 @@ on:
       - 'engine/05-workflow-adapter.md'
       - 'engine/07-profile-command-spec.md'
       - 'RELEASING.md'
-      - 'profiles/*/profile.yaml'
+      - 'website/data/stacks.json'
       - 'docs/screenshots/**'
       - 'engine/brand/**'
       - '.github/workflows/deploy-website.yml'

@@ -17,7 +17,7 @@ body:
         - engine-cli
         - 本机服务（engine/gui）
         - 技能 / 规则 / 流水线方法论文档
-        - 随发技术栈（profiles/）
+        - 技术栈（本地栈库 / 技术栈广场）
         - 文档 / 手册
     validations:
       required: true

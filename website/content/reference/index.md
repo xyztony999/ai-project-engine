@@ -16,5 +16,5 @@
 ## 相关入口
 
 - [操作手册](/guide/)：面向使用者与维护者的 8 章手册（怎么用）
-- [随发技术栈](/stacks)：15 个随引擎分发的技术栈规范包
+- [技术栈一览](/stacks)：来自独立栈仓 `ai-project-engine-stacks` 的 15 个官方/社区技术栈规范包
 - [GitHub 仓库](https://github.com/xyztony999/ai-project-engine)：源码、状态索引与设计归档

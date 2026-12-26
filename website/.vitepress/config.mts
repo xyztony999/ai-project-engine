@@ -105,7 +105,7 @@ const enSidebar = [
     items: [
       { text: 'Quick Start', link: '/en/guide/quick-start' },
       { text: 'Command Reference', link: '/en/guide/commands' },
-      { text: 'Bundled Stacks', link: '/en/stacks' },
+      { text: 'Tech Stacks', link: '/en/stacks' },
       { text: 'Download', link: '/en/download' },
     ],
   },
@@ -113,7 +113,7 @@ const enSidebar = [
     text: '中文文档',
     items: [
       { text: '操作手册（8 章）', link: '/guide/' },
-      { text: '随发技术栈', link: '/stacks' },
+      { text: '技术栈一览', link: '/stacks' },
       { text: '引擎规格', link: '/reference/' },
     ],
   },

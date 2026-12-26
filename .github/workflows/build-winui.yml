@@ -99,10 +99,12 @@ jobs:
           foreach ($f in $mustExist) {
             if (-not (Test-Path (Join-Path $out $f))) { throw "missing publish output: $f" }
           }
-          foreach ($d in @('engine-root/profiles', 'engine-root/engine/doc-center')) {
+          foreach ($d in @('engine-root/engine/doc-center')) {
             if (-not (Test-Path (Join-Path $out $d)) -or -not (Get-ChildItem (Join-Path $out $d))) { throw "empty or missing directory: $d" }
           }
-          foreach ($f in @('engine-root/engine/gui/www-dist', 'engine-root/engine/gui/node_modules')) {
+          # engine-stack-market D-SM-16：发布闭包不再内置 profiles/**（官方栈在独立栈仓 ai-project-engine-stacks，
+          # 按需安装到本地用户栈库）；它出现在发布产物里即失败（与未预期目录同列）
+          foreach ($f in @('engine-root/profiles', 'engine-root/engine/gui/www-dist', 'engine-root/engine/gui/node_modules')) {
             if (Test-Path (Join-Path $out $f)) { throw "unexpected publish output: $f" }
           }
       # 9 Inno Setup 安装包（按用户安装；AppVersion/发布目录经 /D 传入脚本）

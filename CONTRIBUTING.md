@@ -41,7 +41,7 @@ engine/
   design/                各批次设计记录与报告（历史实名已按 📎 声明放行）
   INDEX.md               引擎自身模块与批次状态索引
 engine-manifest.json    引擎清单与分发所有权（ownership.engine 决定打进 payload 的资产）
-profiles/                随引擎分发的技术栈 profile（type=techstack）
+profiles/                （不在本仓）官方/社区技术栈在独立栈仓 xyztony999/ai-project-engine-stacks；项目仓的 profiles/ 只放业务 profile 与项目本地栈
 website/                 官网与文档站（VitePress；正文从 engine/manual/ 等源同步，部署 Cloudflare Pages）
 ```
 
@@ -57,7 +57,7 @@ website/                 官网与文档站（VitePress；正文从 engine/manua
 - 改了 `engine/cli`：在 `engine/cli` 下跑 `node --test`，新行为要有 e2e 测试（`engine/cli/test/*.test.js`）
 - 改了 `engine/gui`：在 `engine/gui` 下跑 `pnpm test`（旧 Vue 前端已退役，没有构建步骤）
 - 改了 `engine/gui-winui`：`dotnet build engine/gui-winui/EngineGuiWinUI.csproj`；发布面有变时跑 `engine/gui-winui/tools/smoke.ps1`（隔离冒烟）
-- 改了随发技术栈：`engine-manifest.json` 的 `ownership.engine` 要包含 `profiles/<栈>/`，并跑 `node engine/cli/bin/engine-cli.js check <栈> --root .`
+- 改了技术栈：在独立栈仓 `xyztony999/ai-project-engine-stacks` 改 `stacks/<name>/`，跑 `node scripts/validate.mjs` 与 `node scripts/build-index.mjs --check` 并走该仓 CI（`engine-contract` 会用本仓 `engine-cli check` 校验）；本仓引擎文本仍用 `node engine/cli/bin/engine-cli.js check <profile> --root .` 自检
 - 发版相关：见 [RELEASING.md](RELEASING.md)
 
 ### 引擎文本纪律（违反会被 check / 测试拦下）

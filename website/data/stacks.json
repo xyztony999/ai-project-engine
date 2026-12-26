@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "repo": "xyztony999/ai-project-engine-stacks",
+  "stacks": [
+    {
+      "name": "android-java",
+      "title": "Android 应用栈（Java 17 / XML Views / Material 3 / Jetpack / Gradle + AGP）",
+      "description": "Android 应用栈，适合用 Java 17、XML Views、Material 3、Jetpack 与 Gradle/AGP 构建原生 Android 客户端",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "frontend"
+      ],
+      "requires_env": [
+        "ANDROID_ROOT"
+      ]
+    },
+    {
+      "name": "dotnet-core",
+      "title": ".NET 共享核心栈（C# 12 / .NET 8 / SQLite / xUnit）",
+      "description": ".NET 共享核心栈，适合用 C# 12、.NET 8、SQLite 与 xUnit 编写可复用核心类库",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "backend"
+      ],
+      "requires_env": [
+        "CORE_ROOT"
+      ]
+    },
+    {
+      "name": "dotnet-desktop",
+      "title": ".NET 双端桌面栈（WinUI 3 + Avalonia UI）",
+      "description": ".NET 双端桌面栈，适合用 WinUI 3 与 Avalonia UI 构建 Windows 与跨平台桌面客户端",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "frontend"
+      ],
+      "requires_env": [
+        "DESKTOP_ROOT"
+      ]
+    },
+    {
+      "name": "electron-vue3",
+      "title": "Electron + Vue3 + AntD 桌面端工程栈（Electron 33 / Vue 3.5 / ant-design-vue 4.2 / Vite 5）",
+      "description": "Electron + Vue 3 桌面端栈，适合用 Electron 33、Vue 3.5、ant-design-vue 4.2 与 Vite 5 构建跨平台桌面应用",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "frontend"
+      ],
+      "requires_env": [
+        "DESKTOP_ROOT"
+      ]
+    },
+    {
+      "name": "go-core",
+      "title": "Go 共用核心与跨平台 CLI 工程栈",
+      "description": "Go 共用核心与跨平台 CLI 工程栈，适合用 Go 编写的共享领域核心与命令行工具",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "backend"
+      ],
+      "requires_env": []
+    },
+    {
+      "name": "go-vue3",
+      "title": "Go + Vue3 全栈（Go 1.22 / gin / log-slog / Vue 3.4 / TypeScript 5 / Vite 5 / Naive UI / Pinia）",
+      "description": "Go + Vue 3 全栈栈，适合用 Go（gin）与 Vue 3（Naive UI、Pinia、Vite）构建单二进制 Web 应用",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "backend",
+        "frontend"
+      ],
+      "requires_env": [
+        "BACKEND_ROOT",
+        "FRONTEND_ROOT"
+      ]
+    },
+    {
+      "name": "node-cli",
+      "title": "Node.js CLI 工程栈（Node ≥18 / CommonJS / 零依赖 / node --test 沙箱 e2e）",
+      "description": "Node.js CLI 工程栈，适合用 CommonJS 与零依赖方式编写命令行工具并用 node --test 做端到端验证",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "backend"
+      ],
+      "requires_env": [
+        "CLI_ROOT"
+      ]
+    },
+    {
+      "name": "node-mcp",
+      "title": "Node.js MCP 服务工程栈（Node ≥22 / TypeScript 5.9 / CommonJS / @modelcontextprotocol/sdk 1.x / zod 4 / vitest 4）",
+      "description": "Node.js MCP 服务栈，适合用 TypeScript 5、@modelcontextprotocol/sdk 与 zod 构建 MCP stdio 服务",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "backend"
+      ],
+      "requires_env": [
+        "BACKEND_ROOT"
+      ]
+    },
+    {
+      "name": "node-nestjs-mongo",
+      "title": "Node/TS/NestJS 单服务栈（NestJS 10 / TypeScript 5 / Mongoose 8 / MongoDB / 进程内事件）",
+      "description": "Node.js/NestJS 后端栈，适合用 NestJS 10、TypeScript 5、Mongoose 8 与 MongoDB 构建单服务 API",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "backend"
+      ],
+      "requires_env": [
+        "BACKEND_ROOT"
+      ]
+    },
+    {
+      "name": "python-fastapi",
+      "title": "Python FastAPI 栈（Python 3.10+ / FastAPI / Pydantic v2 / httpx / uvicorn / SQLite）",
+      "description": "Python FastAPI 后端栈，适合用 Python 3.10+、FastAPI、Pydantic v2、httpx 与 SQLite 构建 API 服务",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "backend"
+      ],
+      "requires_env": [
+        "BACKEND_ROOT"
+      ]
+    },
+    {
+      "name": "react-vite-web",
+      "title": "React Web 栈（React 19 / Vite / MUI 或轻渲染层 / Bun 或 npm）",
+      "description": "React Web 前端栈，适合用 React 19 与 Vite 构建前端应用，可选 MUI 或轻渲染层，包管理器用 Bun 或 npm",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "frontend"
+      ],
+      "requires_env": []
+    },
+    {
+      "name": "springboot-vue-web",
+      "title": "Java Spring Boot 与 Vue Web 设计栈",
+      "description": "Spring Boot + Vue Web 设计栈，适合 Java Spring Boot 后端与 Vue 前端的前后端分离 Web 项目",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "backend",
+        "frontend"
+      ],
+      "requires_env": []
+    },
+    {
+      "name": "vue3-engine",
+      "title": "Vue3 引擎栈（Vue 3.4+ / TypeScript 5 / Ant Design Vue 4 / Vite 5 / pnpm workspace）",
+      "description": "Vue 3 前端工程栈，适合用 Vue 3.4+、TypeScript、Ant Design Vue 与 Vite（pnpm workspace）构建 Web 前端",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "frontend"
+      ],
+      "requires_env": [
+        "FRONTEND_ROOT"
+      ]
+    },
+    {
+      "name": "windows-winui3",
+      "title": "Windows WinUI3 原生客户端工程栈（.NET 10 + Windows App SDK + CommunityToolkit.Mvvm）",
+      "description": "Windows WinUI 3 原生客户端栈，适合用 .NET 10、Windows App SDK 与 CommunityToolkit.Mvvm 构建桌面客户端",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "frontend"
+      ],
+      "requires_env": []
+    },
+    {
+      "name": "winui3",
+      "title": "WinUI3 Windows 客户端工程栈（WinUI 3 / Windows App SDK / C# .NET 8 / CommunityToolkit.Mvvm / 自包含 exe + Node sidecar）",
+      "description": "WinUI 3 Windows 客户端栈，适合用 WinUI 3、Windows App SDK 与 C#/.NET 8（MVVM）构建自包含桌面客户端",
+      "author": "xyztony999",
+      "maintainers": [
+        "xyztony999"
+      ],
+      "version": "1.0.0",
+      "tier": "official",
+      "layers": [
+        "frontend"
+      ],
+      "requires_env": [
+        "WINUI_ROOT"
+      ]
+    }
+  ]
+}

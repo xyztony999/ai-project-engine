@@ -13,13 +13,13 @@
 | `/validate` | Gate 2 acceptance only, with a report |
 | `/fix <problem>` | Fix one problem or make a small change in a delivered module (lightweight, no full gates) |
 | `/review [scope]` | Lightweight code review: rule- and design-grounded findings with severity and verdict (reviews only, never edits) |
-| `/stack <subcommand>` | Stack management: list / create / adopt / edit / forget |
+| `/stack <subcommand>` | Stack management: list / search / install / update / create / edit / adopt / remove |
 
 ### `/profile`
 
 | Subcommand | Kind | What it does |
 |------------|------|--------------|
-| `list` | deterministic | All profiles and the active chain (`*` active business profile, `+` chain stacks, `#` engine-bundled stacks) |
+| `list` | deterministic | All profiles and the active chain (`*` active business profile, `+` chain stacks, `#` legacy built-in stacks; local-stack-library entries are unmarked — see `origin`/`location` in `--json`) |
 | `create <name> [--stack a,b]` | generative | Create a business profile skeleton (four knowledge directories + workspace templates) |
 | `kb <name> --from <material>` | generative | Knowledge bootstrap: turn requirement docs / pain-point lists into the four knowledge categories (repeatable incrementally) |
 | `check [<name>]` | deterministic | Contract checks C-01~C-11; activation is blocked while any FAIL exists |
@@ -59,7 +59,9 @@ Deterministic subcommands are actually `engine-cli` under the hood — trust the
 
 ### `/stack`
 
-`list` / `create <name>` (analyse the project → create a stack in the engine repo) / `adopt <name>` (move a project-local stack into the engine repo) / `edit <name>` (edit an engine-repo stack in session) / `forget <name>` (remove from engine distribution).
+`list` (project-local stacks + local stack library `+` + legacy built-in `#`) / `search [keyword]` (search Stack marketplace, i.e. the stacks repository `index.json`) / `install <name>` (download from the stacks repository into the local stack library `%USERPROFILE%/.ai-project-engine/stacks/`; idempotent, no downgrade, checks `min_engine`) / `update [name]` (update installed official/community stacks; local and legacy skipped) / `create <name>` (analyse the project → `stack scaffold` in the local stack library → fill in session) / `edit <name>` (edit local self-built stacks in session; official/community stacks are read-only locally) / `adopt <name>` (move a project-local stack into the local stack library, original archived under `.archived/`) / `remove <name>` (real delete from the local stack library; confirm first, CLI `--yes`; refused while used by a project; `forget` is a deprecated alias).
+
+Missing stacks reported by `doctor` / `check` / `sync`: run `stack search <keyword>`, then `stack install <name> --json`, then `sync` or re-activate the project. The AI session never installs stacks without user confirmation.
 
 ### `/fix`
 
@@ -87,7 +89,7 @@ For a quick "does this change look right?" without running the whole pipeline or
 
 Entry: `node <engine-root>/engine/cli/bin/engine-cli.js` (same path inside the plugin; referred to as `engine-cli` below).
 
-Common flags: `--root <project-repo>` for multi-repo operations, `--json` for machine-readable output. Exit codes: `0` PASS / `1` WARN / `2` FAIL / `3` usage error.
+Common flags: `--root <project-repo>` for multi-repo operations, `--json` for machine-readable output. Exit codes: `0` PASS / `1` WARN / `2` FAIL / `3` usage error. For `stack` subcommands: `0` success (including already-installed / up-to-date / mixed / removed), `2` refused or runtime failure (E-STK-11/12/13/14, `status: refused`), `3` usage/argument/target errors (other E-STK codes, missing `--yes`).
 
 | Command | Purpose |
 |---------|---------|
@@ -95,7 +97,7 @@ Common flags: `--root <project-repo>` for multi-repo operations, `--json` for ma
 | `check [<name>]` | Contract checks (same as `/profile check`) |
 | `use <name>` · `use --stacks a,b [--with <business>]` · `off` · `sync` | Activation state management |
 | `doccenter [<name>] [--force]` | Regenerate `doc-center.json` from the latest design docs (domain-view data source; hand-edited files are skipped by default) |
-| `stack <list\|scaffold\|adopt\|forget>` | Deterministic stack operations |
+| `stack <list\|search\|install\|update\|remove\|scaffold\|adopt>` | Deterministic stack operations on the independent stacks repository + local stack library (see `/stack` above); `remove` requires `--yes`, `--stack-version <v>` only accepts the current index version, `forget` is a deprecated alias |
 | `pack [--target payload\|zcode\|claude\|codex\|market\|all]` | Package the plugin (maintainers) |
 | `release <engine\|client> [--set <version>] [--apply] [--tag]` | Release helper for the ai-project-engine repo only: check → compute next date version → bump → commit → tag; dry-run by default (see [Releasing](/reference/releasing), Chinese) |
 
@@ -106,4 +108,4 @@ Common flags: `--root <project-repo>` for multi-repo operations, `--json` for ma
 | D-xx | doctor reconciliation | D-01 state mismatch · D-14 invalid manifest |
 | C-xx | contract checks | C-09 engine purity (project-specific names in engine text) |
 | E-xx | use / activation | E-02 no active profile · E-06 conflict · E-07 missing env var |
-| E-STK-x | stack management | 4 invalid / not a stack · 6 name exists in engine repo · occupied / refused |
+| E-STK-x | stack management | 1 name exists in local library (scaffold) · 2/3 invalid name/layers · 4 invalid / read-only · 6 name conflict · 7 not installed · 8 corrupt metadata · 10 not in marketplace · 11/12 download or verification failed · 13 refused (in use) · 14 engine too old · 15 confirmation required (full table in `engine/manual/06-stacks.md`) |

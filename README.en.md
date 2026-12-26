@@ -10,8 +10,8 @@ methodology into reusable, distributable assets that drive AI coding agents to d
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![ci](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/xyztony999/ai-project-engine)](https://github.com/xyztony999/ai-project-engine/releases)
-![engine](https://img.shields.io/badge/engine-1.2612.2-blue)
-![client](https://img.shields.io/badge/client-1.2612.2-blue)
+![engine](https://img.shields.io/badge/engine-1.2612.3-blue)
+![client](https://img.shields.io/badge/client-1.2612.3-blue)
 ![node](https://img.shields.io/badge/node-%E2%89%A518-green)
 
 > The project's primary docs (manual, methodology skills, rules) are written in Chinese; this page is a concise English
@@ -28,12 +28,13 @@ WinUI 3 native desktop client (dark theme): brand title bar at the top (gradient
 ## What it is
 
 A pluggable engineering engine that runs inside AI coding agents (Claude Code / ZCode / Codex / Cursor / DeepSeek Harness).
-The engine is methodology skills and commands (`.claude/`), the engine manual (`engine/`), tech-stack profiles (`profiles/`)
-and companion clients. Business projects are not stored in this repo — they plug in as a profile, one active at a time.
+The engine is methodology skills and commands (`.claude/`), the engine manual (`engine/`), companion clients, and tech-stack
+profiles installed on demand into the local stack library from the independent stacks repository. Business projects are not
+stored in this repo — they plug in as a profile, one active at a time.
 
 ```
 Engine core (pipeline D0-D4 / B1-B7 / F1-F4 + gates + state tracking)   ← .claude/ + engine/
-  ⊕ Tech-stack profiles (×N, type=techstack under profiles/)            ← profiles/
+  ⊕ Tech-stack profiles (×N, installed on demand from Stack marketplace) ← ~/.ai-project-engine/stacks/
   ⊕ Business profile (project knowledge base + workspace skeleton)      ← profiles/{name}/
 ```
 
@@ -44,6 +45,10 @@ Highlights:
 - **Lightweight fix `/fix`**: single-issue or small change on a delivered module — only the affected surface, quick verification
 - **Three-layer rules**: engine rules (L1) ⊕ stack rules (L2) ⊕ business rules (L3), assembled by the active chain
 - **Pluggable profile contract**: `/profile use` activates "business knowledge base + N tech stacks" in one step
+- **Stack marketplace & local stack library**: official and community tech stacks live in the independent
+  [`ai-project-engine-stacks`](https://github.com/xyztony999/ai-project-engine-stacks) repo; install, update and remove them
+  on demand into `%USERPROFILE%/.ai-project-engine/stacks/` from Stack marketplace in the desktop client or with `engine-cli stack`
+  (removal checks project references first)
 - **Desktop client (native WinUI 3)**: cross-project dashboard, project incubator, stack manager, open-source marking,
   docs tree, domain view, feature-module views, light/dark themes, update checks — installer and portable zip on GitHub Releases
 - **Plugin distribution**: `engine-cli pack` builds payload / zcode / claude / codex / market targets; the plugin market is
@@ -76,7 +81,7 @@ See the [manual](engine/manual/README.md) (Chinese) for the full journey.
 | --- | --- | --- |
 | Engine manual | `engine/` | pipeline definition, profile contract, extension guide, workflow adapter, command spec, manual (8 chapters), status index |
 | Methodology skills & commands | `.claude/` | `/pipeline` `/design` `/fix` `/feature` `/validate` `/review` `/profile` `/stack`, engine rules, design / validation / fix / review skills, pipeline agent |
-| Tech-stack profiles | `profiles/` | 15 bundled stacks: vue3-engine, react-vite-web, node-nestjs-mongo, go-vue3, springboot-vue-web, go-core, node-cli, node-mcp, python-fastapi, electron-vue3, winui3, windows-winui3, android-java, dotnet-core, dotnet-desktop |
+| Tech-stack profiles | [`ai-project-engine-stacks`](https://github.com/xyztony999/ai-project-engine-stacks) | single source for official/community tech stacks (`type=techstack`); installed on demand into the local stack library `%USERPROFILE%/.ai-project-engine/stacks/` via Stack marketplace or `engine-cli stack install <name>` — no longer bundled with the engine or plugin |
 | CLI | `engine/cli/` | engine-cli: doctor / list / check / use / off / sync / stack / doccenter / pack / release — zero runtime deps, Node >= 18 |
 | Local service | `engine/gui/` | local HTTP service used by the desktop client (`server.js` + `lib/**`, localhost only); the old Vue browser workbench was retired on 2026-12-25 |
 | Desktop client | `engine/gui-winui/` | native WinUI 3 client (self-contained; no Node.js needed) — portable zip + Inno Setup installer via Releases |
@@ -86,7 +91,7 @@ See the [manual](engine/manual/README.md) (Chinese) for the full journey.
 
 ## Docs
 
-- [Website & docs](https://engine.tonyxyz.com) — online manual, engine specs, bundled stacks and downloads
+- [Website & docs](https://engine.tonyxyz.com) — online manual, engine specs, tech-stack overview (from the stacks repo snapshot) and downloads
 - [Manual](engine/manual/README.md) (Chinese) — 8 chapters: quick start, concepts, command reference, workbench, new project, stacks, workflows, maintenance
 - [Engine specs](engine/README.md)
 - [Status index](engine/INDEX.md)
@@ -95,8 +100,8 @@ See the [manual](engine/manual/README.md) (Chinese) for the full journey.
 ## Versioning
 
 Date-based `MAJOR.YYMM.PATCH` (e.g. `1.2612.0` = first release of Dec 2026; PATCH increments per release within the month,
-resets across months). Two independent lines: engine `v*` (plugins & marketplace) and desktop client `client-v*`.
-See [RELEASING.md](RELEASING.md) §二.
+resets across months). Two independent lines: engine `v*` (plugins & marketplace, current baseline `1.2612.3`) and desktop
+client `client-v*` (current baseline `1.2612.3`). See [RELEASING.md](RELEASING.md) §二.
 
 ## License
 

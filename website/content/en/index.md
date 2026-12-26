@@ -26,7 +26,7 @@ features:
     details: /pipeline runs from requirement clarification (D0) to design, backend and frontend code, and the final gate (Gate 2). Resume any stage; /fix patches a delivered module without rerunning the whole pipeline.
   - title: Three execution modes
     details: Session orchestration, multi-agent, and workflow mode (ZCode dynamic workflows and DSH templates). Outputs, state and gate semantics stay identical across all three.
-  - title: 15 bundled tech stacks
+  - title: 15 official & community tech stacks
     details: Vue, React, NestJS, Go, Spring Boot, Python FastAPI, WinUI 3, .NET, Android and more. Every stack ships its own rules, spec documents and code-generation orchestrator.
   - title: Native Windows client
     details: A WinUI 3 desktop app with a multi-repo status board, pipeline cockpit, domain views, document tree, stack manager, new-project wizard and in-app update checks with installer download.
@@ -109,8 +109,8 @@ xyztony999/ai-project-engine-marketplace</code></pre>
 
 <section class="lp-section">
 <p class="lp-kicker">Pluggable stacks</p>
-<h2 class="lp-title">15 bundled stacks across backend, frontend and desktop</h2>
-<p class="lp-lead">Each stack is an L2 package: rules, API and component specs, a code-generation orchestrator and a build verification command. Use <code>/stack</code> to create, adopt or adjust a stack from a real project, or mount stack specs only without a business knowledge base.</p>
+<h2 class="lp-title">15 official & community stacks across backend, frontend and desktop</h2>
+<p class="lp-lead">Each stack is an L2 package: rules, API and component specs, a code-generation orchestrator and a build verification command. Stacks are maintained in the independent stacks repository and installed on demand into your local stack library from Stack marketplace (or <code>/stack install</code>). Use <code>/stack</code> to create, adopt or adjust a stack from a real project, or mount stack specs only without a business knowledge base.</p>
 <div class="lp-chips">
 <span class="lp-chip">vue3-engine</span>
 <span class="lp-chip">react-vite-web</span>
@@ -137,12 +137,12 @@ xyztony999/ai-project-engine-marketplace</code></pre>
 <div class="lp-links">
 <a class="lp-link" href="/en/guide/quick-start"><b>Quick Start</b><span>Install the plugin, activate a profile and run your first design in 15 minutes.</span></a>
 <a class="lp-link" href="/en/guide/commands"><b>Command Reference</b><span>All slash commands and engine-cli subcommands at a glance.</span></a>
-<a class="lp-link" href="/en/stacks"><b>Bundled Stacks</b><span>Descriptions, layers and required environment variables for every bundled stack.</span></a>
+<a class="lp-link" href="/en/stacks"><b>Tech Stacks</b><span>Descriptions, layers, versions and required environment variables for every stack.</span></a>
 <a class="lp-link" href="/guide/"><b>Full Manual (中文)</b><span>The complete 8-chapter manual: concepts, workbench, new projects, stacks, workflows and maintenance.</span></a>
 </div>
 <div class="lp-stats">
 <div class="lp-stat"><b>8</b><span>manual chapters</span></div>
-<div class="lp-stat"><b>15</b><span>bundled stacks</span></div>
+<div class="lp-stat"><b>15</b><span>tech stacks</span></div>
 <div class="lp-stat"><b>8</b><span>slash commands</span></div>
 <div class="lp-stat"><b>3</b><span>execution modes</span></div>
 <div class="lp-stat"><b>2</b><span>quality gates</span></div>

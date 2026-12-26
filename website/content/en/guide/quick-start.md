@@ -34,7 +34,7 @@ The engine tells projects apart by **profile**: one business project = one knowl
 ```
 
 - No profile for the project yet? → [New Project](/guide/new-project) (Chinese; wizard or the seven-step path)
-- Only want bundled stack specs for code generation? `/profile use --stacks <stack>` (stack-only mode, no business profile needed)
+- Only want stack specs for code generation? `/profile use --stacks <stack>` (stack-only mode, no business profile needed; install the stack first from Stack marketplace or with `engine-cli stack install <name>`)
 
 ## 4. Run your first design
 

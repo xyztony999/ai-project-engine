@@ -26,7 +26,7 @@ features:
     details: /pipeline 一条命令从 D0 需求澄清跑到 Gate 2 交付——架构、PRD、API、交互、前后端代码一气呵成。断点续跑；已交付模块的小改动走 /fix，只改受影响面。
   - title: 三种执行方式
     details: 会话编排、多代理、工作流（ZCode 动态工作流与 DSH 模板）。产物落点、状态写回、门控语义在三种方式下完全一致，入口按客户端能力给出可用选项。
-  - title: 15 个随发技术栈
+  - title: 15 个官方与社区技术栈
     details: Vue、React、NestJS、Go、Spring Boot、Python FastAPI、WinUI 3、.NET、Android……每个栈自带规则、规约文档与代码生成编排代理，插拔复用。
   - title: WinUI 3 桌面客户端
     details: 原生 Windows 客户端：多仓状态板、流水线驾驶舱、领域视图、文档树、技术栈管理、新建项目向导，能在关于页检查更新并下载安装包。
@@ -109,8 +109,8 @@ xyztony999/ai-project-engine-marketplace</code></pre>
 
 <section class="lp-section">
 <p class="lp-kicker">可插拔技术栈</p>
-<h2 class="lp-title">15 个随发技术栈，覆盖主流前后端与桌面端</h2>
-<p class="lp-lead">每个栈是一组 L2 规范包（规则、接口与组件规约、代码生成编排代理、编译验证命令）。用 <code>/stack</code> 可以按项目本体新建、纳管或调整一个栈，也可以只挂栈规范不接业务知识。</p>
+<h2 class="lp-title">15 个官方与社区技术栈，覆盖主流前后端与桌面端</h2>
+<p class="lp-lead">每个栈是一组 L2 规范包（规则、接口与组件规约、代码生成编排代理、编译验证命令）。栈统一在独立栈仓维护，客户端「技术栈广场」或 <code>/stack install</code> 按需装到本地栈库；用 <code>/stack</code> 可以按项目本体新建、纳管或调整一个栈，也可以只挂栈规范不接业务知识。</p>
 <div class="lp-chips">
 <span class="lp-chip">vue3-engine</span>
 <span class="lp-chip">react-vite-web</span>
@@ -137,12 +137,12 @@ xyztony999/ai-project-engine-marketplace</code></pre>
 <div class="lp-links">
 <a class="lp-link" href="/guide/quick-start"><b>操作手册</b><span>8 章按使用旅程编排：上手、概念、命令、工作台、接项目、技术栈、工作流、维护。</span></a>
 <a class="lp-link" href="/reference/"><b>引擎规格</b><span>流水线定义、Profile 契约、接入指南、执行方式适配与 /profile 命令规格。</span></a>
-<a class="lp-link" href="/stacks"><b>技术栈一览</b><span>全部随发技术栈的说明、分层与需要的环境变量。</span></a>
+<a class="lp-link" href="/stacks"><b>技术栈一览</b><span>官方与社区技术栈的说明、分层、版本与需要的环境变量。</span></a>
 <a class="lp-link" href="/download"><b>下载客户端</b><span>WinUI 3 桌面客户端安装包与便携版，查看最新正式版与更新方式。</span></a>
 </div>
 <div class="lp-stats">
 <div class="lp-stat"><b>8</b><span>章操作手册</span></div>
-<div class="lp-stat"><b>15</b><span>个随发技术栈</span></div>
+<div class="lp-stat"><b>15</b><span>个技术栈</span></div>
 <div class="lp-stat"><b>8</b><span>个斜杠命令</span></div>
 <div class="lp-stat"><b>3</b><span>种执行方式</span></div>
 <div class="lp-stat"><b>2</b><span>道门控</span></div>
