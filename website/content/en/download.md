@@ -27,6 +27,8 @@ The plugin is distributed through one public GitHub marketplace used by both ZCo
 
 When installed, the skills list shows `ai-project-engine:design` / `ai-project-engine:validation`, and the slash commands include `/pipeline` `/design` `/fix` `/profile` `/feature` `/validate` `/review` `/stack`.
 
+> Neither the plugin nor the desktop client bundles tech stacks anymore. When you first need code generation, open Stack marketplace in the desktop client or run `/stack search <keyword>` / `/stack install <name>` to install an official/community stack into your local stack library (`%USERPROFILE%/.ai-project-engine/stacks/`). Official and community stacks live in the independent public repository [`xyztony999/ai-project-engine-stacks`](https://github.com/xyztony999/ai-project-engine-stacks); updating a stack requires no engine or client release.
+
 ## Command line (engine-cli)
 
 Zero runtime dependencies; Node.js ≥ 18 is enough. Clone the repo and run it directly, or use the copy bundled with the plugin:

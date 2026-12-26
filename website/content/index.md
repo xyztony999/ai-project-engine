@@ -27,7 +27,7 @@ features:
   - title: 三种执行方式
     details: 会话编排、多代理、工作流（ZCode 动态工作流与 DSH 模板）。产物落点、状态写回、门控语义在三种方式下完全一致，入口按客户端能力给出可用选项。
   - title: 15 个官方与社区技术栈
-    details: Vue、React、NestJS、Go、Spring Boot、Python FastAPI、WinUI 3、.NET、Android……每个栈自带规则、规约文档与代码生成编排代理，插拔复用。
+    details: Vue、React、NestJS、Go、Spring Boot、Python FastAPI、WinUI 3、.NET、Android……每个栈自带规则、规约文档与代码生成编排代理；统一在独立栈仓维护，按需安装到本地栈库，插拔复用。
   - title: WinUI 3 桌面客户端
     details: 原生 Windows 客户端：多仓状态板、流水线驾驶舱、领域视图、文档树、技术栈管理、新建项目向导，能在关于页检查更新并下载安装包。
   - title: 双层门控 · 三层规则

@@ -29,6 +29,8 @@
 
 装好后的标志：技能列表出现 `ai-project-engine:design` / `ai-project-engine:validation`，斜杠命令出现 `/pipeline` `/design` `/fix` `/profile` `/feature` `/validate` `/review` `/stack`。
 
+> 插件与桌面客户端都不再内置技术栈：首次需要生成代码时，在客户端「技术栈广场」或运行 `/stack search <关键词>` / `/stack install <name>`，把官方/社区栈装进本地用户栈库（`%USERPROFILE%/.ai-project-engine/stacks/`）。官方与社区栈统一托管在独立公开栈仓 [`xyztony999/ai-project-engine-stacks`](https://github.com/xyztony999/ai-project-engine-stacks)，更新栈不需要发引擎或客户端版本。
+
 ## 命令行（engine-cli）
 
 零运行时依赖，Node.js ≥ 18 即可。克隆仓库后直接运行，或按插件方式安装后使用插件内副本：

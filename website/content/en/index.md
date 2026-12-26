@@ -27,7 +27,7 @@ features:
   - title: Three execution modes
     details: Session orchestration, multi-agent, and workflow mode (ZCode dynamic workflows and DSH templates). Outputs, state and gate semantics stay identical across all three.
   - title: 15 official & community tech stacks
-    details: Vue, React, NestJS, Go, Spring Boot, Python FastAPI, WinUI 3, .NET, Android and more. Every stack ships its own rules, spec documents and code-generation orchestrator.
+    details: Vue, React, NestJS, Go, Spring Boot, Python FastAPI, WinUI 3, .NET, Android and more. Every stack ships its own rules, spec documents and code-generation orchestrator; stacks live in an independent repository and install on demand into your local stack library.
   - title: Native Windows client
     details: A WinUI 3 desktop app with a multi-repo status board, pipeline cockpit, domain views, document tree, stack manager, new-project wizard and in-app update checks with installer download.
   - title: Two gates, three rule layers
