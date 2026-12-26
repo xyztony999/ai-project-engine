@@ -370,8 +370,9 @@ CommunityToolkit.Mvvm 8.4.0 的 Roslyn 分析器变体不对，见 15-design-p6.
   `ZH_NATIVE_ONLY`（zh 原生独有的键 en 自由）。R5/R6 原先读 Vue 字典，Vue 浏览器客户端 2026-12-25 退役后改读
   `tools/vue-lang-baseline/{zh-CN,en}.mjs` 冻结快照（15-design-p6.md §4.7 的 R-13 兑现），14 条规则不变。
 - engine-stack-market 本批（D-SM-15）：69 行（62 新增 + 7 改值）、删 7 旧键，键数 530 → **585 键成对**；`ZH_NATIVE_ONLY`
-  再追加 **67 条**（`PageStacks.MarketRefresh` 走 R6 快照不列白名单）；`KEY_PREFIX` 追加 `StackMarket`；`check-res-keys.mjs`
-  实跑输出 `双语串表校验通过（v2）：585 键成对 · 14 条规则通过`。
+  再追加 **67 条**（`PageStacks.MarketRefresh` 走 R6 快照不列白名单）；`KEY_PREFIX` 追加 `StackMarket`。
+  2026-12-26 /fix 增「安装全部官方栈」5 条原生键（`PageStacks.InstallAll*`，追加 `ZH_NATIVE_ONLY` 5 条），
+  当前 **590 键成对**；`check-res-keys.mjs` 实跑输出 `双语串表校验通过（v2）：590 键成对 · 14 条规则通过`。
 
 ## 实施期根因修复（元素级冒烟抓获，02-impl-pages.md §6）
 
