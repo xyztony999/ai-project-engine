@@ -65,7 +65,7 @@ pipeline:
     title: "doc-center 数据同步（设计变更 → 领域视图刷新）"
     path: "engine/design/doccenter-sync/00-decisions.md"
     status: complete
-    note: "短决策 DC-1~3 + 实施完成（2026-11-11，引擎 0.5.2）：engine-cli 新命令 doccenter [--force]（懒加载 gui/doccenter 合成器绑定 core，单一契约实现；带 _generated 重写/手工编辑 WARN 跳过/--force 覆盖/裸仓不落盘）+ design SKILL.md「领域视图同步」总则与 d1（G5/Step5）、d2（落盘节）条件触发点 + pipeline agent 检查点 + 两张工作流模板 D1/D2 ask 注入 + 01 §5 状态协议增行；cli e2e 2 例（生成/重写/保护/force/约束）。2026-12-15 修复（引擎 1.1.3）：DSH 精简技能包补上 cli 运行时依赖的 gui/lib（domains/docs/doccenter/md/registry/stack-scaffold），报告 engine/design/doccenter-sync/fix-doccenter-sync-2026-12-15.md"
+    note: "短决策 DC-1~3 + 实施完成（2026-11-11，引擎 0.5.2）：engine-cli 新命令 doccenter [--force]（懒加载 gui/doccenter 合成器绑定 core，单一契约实现；带 _generated 重写/手工编辑 WARN 跳过/--force 覆盖/裸仓不落盘）+ design SKILL.md「领域视图同步」总则与 d1（G5/Step5）、d2（落盘节）条件触发点 + pipeline agent 检查点 + 两张工作流模板 D1/D2 ask 注入 + 01 §5 状态协议增行；cli e2e 2 例（生成/重写/保护/force/约束）。2026-12-15 修复（引擎 1.1.3）：DSH 精简技能包补上 cli 运行时依赖的 gui/lib（domains/docs/doccenter/md/registry/stack-scaffold），报告 engine/design/doccenter-sync/fix-doccenter-sync-2026-12-15.md；2026-12-26 /fix（领域视图出现 ~~渠道偏好域~~（退役 v1.3）/~~AI 网关域~~（退役 v1.3）两个旧域卡）：`engine/gui/lib/domains.js` 解析 domain-model 时跳过 ~~划除~~/退役/移除 的域与对象/聚合根，`doccenter.js` 生成器版本 3→4（旧 doc-center 自动重升）；Deck-Loop 已重建 doc-center（域=创作迭代/素材品牌/话术/账号 4 个）并同步修复 D-11（`.gitkeep` 多余文件，sync updated 1、doctor 14/14 PASS）；报告 `engine/design/doccenter-sync/fix-2026-12-26-retired-domains.md`"
 
   - id: stack-mgmt
     title: "技术栈管理（/stack 命令族：list/create/adopt/edit/forget）"
