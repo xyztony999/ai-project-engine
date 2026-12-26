@@ -11,7 +11,7 @@ Native Windows client, self-contained, no Node.js runtime needed. It ships its o
 <a class="dl-btn secondary" href="https://github.com/xyztony999/ai-project-engine/releases" target="_blank" rel="noreferrer">All releases</a>
 </p>
 
-- The client line has its own version and tags (`client-vMAJOR.YYMM.PATCH`); the newest release in GitHub Releases is the current stable client
+- The client line has its own version and tags (`client-vA.YYMM.C.D`, e.g. `client-v1.2612.3.1`); the newest release in GitHub Releases is the current stable client
 - Each client release provides an **installer** (Inno Setup, .exe) and a **portable zip**: the installer adds Start Menu/Desktop entries, the zip runs after extracting
 - The About page checks both the client line and the engine line, and can download the new installer in-app
 - Engine `v*` tags only publish the plugin/marketplace, not client installers; the bundled engine version is shown on the About page

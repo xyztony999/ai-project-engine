@@ -11,7 +11,7 @@
 <a class="dl-btn secondary" href="https://github.com/xyztony999/ai-project-engine/releases" target="_blank" rel="noreferrer">查看全部 Releases</a>
 </p>
 
-- 正式版用客户端独立版本号发 tag（`client-v大版本.YYMM.PATCH`），Releases 里最新的一条就是客户端正式版
+- 正式版用客户端独立版本号发 tag（`client-vA.YYMM.C.D`，如 `client-v1.2612.3.1`），Releases 里最新的一条就是客户端正式版
 - 每次发布同时提供 **安装包**（Inno Setup，.exe）与 **便携版**（.zip）：安装包带开始菜单/桌面入口，便携版解压即用
 - 客户端「关于」页会检查客户端与引擎两条版本线，有新版本时可以直接在应用内下载安装包
 - 引擎线 `v*` tag 只发插件/市场，不发客户端安装包；引擎版本号显示在客户端关于页
