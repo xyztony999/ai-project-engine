@@ -10,7 +10,7 @@
 [![ci](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/xyztony999/ai-project-engine)](https://github.com/xyztony999/ai-project-engine/releases)
 ![engine](https://img.shields.io/badge/engine-1.2612.3.1-blue)
-![client](https://img.shields.io/badge/client-1.2612.3.1-blue)
+![client](https://img.shields.io/badge/client-1.2612.3.2-blue)
 ![node](https://img.shields.io/badge/node-%E2%89%A518-green)
 
 ---
@@ -99,7 +99,7 @@ node engine/cli/bin/engine-cli.js doctor
 ## 版本
 
 - **引擎**：`1.2612.3.1`（`engine-manifest.json` / `engine/cli` / `engine/gui` 三处同步；插件与市场版本跟它走）
-- **桌面客户端**：`1.2612.3.1`（`engine/gui-winui/EngineGuiWinUI.csproj` 的 `<Version>`；独立版本线，tag `client-v*`）
+- **桌面客户端**：`1.2612.3.2`（`engine/gui-winui/EngineGuiWinUI.csproj` 的 `<Version>`；独立版本线，tag `client-v*`）
 - 版本号规则 `A.YYMM.C.D`（四段纯数字：A 不兼容变更；YYMM 发版年月，如 2612 = 2026 年 12 月、2701 = 2027 年 1 月；C 当月功能大版本号，从 1 起、跨月归 1；D 小修复号，从 0 起。功能发大版本 C+1、D 归 0；minor fix 发小版本 D+1；旧三段视同 D=0，如 `1.2612.3` → `1.2612.3.1`），详见 [RELEASING.md](RELEASING.md) §二
 
 ## License
