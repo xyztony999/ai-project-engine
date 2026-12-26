@@ -10,7 +10,7 @@ methodology into reusable, distributable assets that drive AI coding agents to d
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![ci](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/xyztony999/ai-project-engine/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/xyztony999/ai-project-engine)](https://github.com/xyztony999/ai-project-engine/releases)
-![engine](https://img.shields.io/badge/engine-1.2612.3.1-blue)
+![engine](https://img.shields.io/badge/engine-1.2612.3.2-blue)
 ![client](https://img.shields.io/badge/client-1.2612.3.2-blue)
 ![node](https://img.shields.io/badge/node-%E2%89%A518-green)
 
@@ -99,7 +99,7 @@ See the [manual](engine/manual/README.md) (Chinese) for the full journey.
 
 ## Versioning
 
-Date-based four-part `A.YYMM.C.D` (`YYMM` = release year/month, e.g. 2612 = Dec 2026, 2701 = Jan 2027; `C` = monthly feature release number starting at 1 and resetting across months; `D` = minor fix number starting at 0: feature releases bump `C` and reset `D` to 0, minor fixes bump `D` only; legacy three-part versions equal `D=0`, e.g. `1.2612.3` → `1.2612.3.1`). Two independent lines: engine `v*` (plugins & marketplace, current baseline `1.2612.3.1`) and desktop
+Date-based four-part `A.YYMM.C.D` (`YYMM` = release year/month, e.g. 2612 = Dec 2026, 2701 = Jan 2027; `C` = monthly feature release number starting at 1 and resetting across months; `D` = minor fix number starting at 0: feature releases bump `C` and reset `D` to 0, minor fixes bump `D` only; legacy three-part versions equal `D=0`, e.g. `1.2612.3` → `1.2612.3.1`). Two independent lines: engine `v*` (plugins & marketplace, current baseline `1.2612.3.2`) and desktop
 client `client-v*` (current baseline `1.2612.3.2`). See [RELEASING.md](RELEASING.md) §二.
 
 ## License
